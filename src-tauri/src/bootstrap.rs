@@ -143,17 +143,36 @@ fn detect_napcat_version(data_root: &Path) -> Option<String> {
     None
 }
 
-/// 从 SnowLuma daemon 安装根的 package.json 读 version 字段
+/// 探测 SnowLuma 已安装版本。
+///
+/// 顺序必须与组件页 `SnowLumaComponent::detect_windows` 一致：先 `.installed_tag`
+/// （安装时按 Release tag 写入的权威版本），再回落到 `package.json::version`。
+/// 只读 package.json 会与上游打包不同步的版本号对不上：例如 Release tag 是
+/// v2.4.3 而 zip 内 package.json 仍写 2.4.2，会导致概览页显示 2.4.2、组件页显示
+/// 2.4.3，并误报「可更新」。
 fn detect_snowluma_version(data_root: &Path) -> Option<String> {
     let paths = ncd_runtime::DataPaths::new(data_root);
-    for pkg_path in [
-        paths.snowluma_install_dir().join("package.json"),
-        paths.legacy_snowluma_install_dir().join("package.json"),
-    ] {
-        if let Ok(content) = std::fs::read_to_string(&pkg_path) {
+    let install_dirs = [
+        paths.snowluma_install_dir(),
+        paths.legacy_snowluma_install_dir(),
+    ];
+    // 1) .installed_tag：安装动作写入的 Release tag，是权威版本
+    for dir in &install_dirs {
+        if let Ok(tag) = std::fs::read_to_string(dir.join(".installed_tag")) {
+            let tag = tag.trim();
+            if !tag.is_empty() {
+                return Some(tag.strip_prefix('v').unwrap_or(tag).to_string());
+            }
+        }
+    }
+    // 2) 回落到 package.json::version（老安装或手动解压没有 tag 标记）
+    for dir in &install_dirs {
+        if let Ok(content) = std::fs::read_to_string(dir.join("package.json")) {
             if let Ok(json) = serde_json::from_str::<serde_json::Value>(&content) {
                 if let Some(v) = json.get("version").and_then(|x| x.as_str()) {
-                    return Some(v.to_string());
+                    if !v.is_empty() {
+                        return Some(v.to_string());
+                    }
                 }
             }
         }
@@ -169,6 +188,48 @@ mod tests {
         std::fs::create_dir_all(path.parent().unwrap()).unwrap();
         std::fs::write(path, b"").unwrap();
     }
+    /// 上游 SnowLuma 打包时 package.json 可能没跟 tag 同步（实测 v2.4.3 的 zip 内
+    /// package.json 仍是 2.4.2）。概览页必须优先读安装时写入的 .installed_tag，
+    /// 否则会和组件页显示不同版本，并误报「可更新」。
+    #[test]
+    fn snowluma_version_prefers_installed_tag_over_package_json() {
+        let temp = ncd_test_support::TempWorkspace::new().unwrap();
+        let data_root = temp.path();
+        let install_dir = ncd_runtime::DataPaths::new(data_root).snowluma_install_dir();
+        std::fs::create_dir_all(&install_dir).unwrap();
+        std::fs::write(install_dir.join(".installed_tag"), b"v2.4.3").unwrap();
+        std::fs::write(
+            install_dir.join("package.json"),
+            br#"{"name":"@snowluma/runtime","version":"2.4.2"}"#,
+        )
+        .unwrap();
+
+        assert_eq!(
+            detect_snowluma_version(data_root).as_deref(),
+            Some("2.4.3"),
+            "应优先 .installed_tag，剥离 v 前缀"
+        );
+    }
+
+    #[test]
+    fn snowluma_version_falls_back_to_package_json_without_tag() {
+        let temp = ncd_test_support::TempWorkspace::new().unwrap();
+        let data_root = temp.path();
+        let install_dir = ncd_runtime::DataPaths::new(data_root).snowluma_install_dir();
+        std::fs::create_dir_all(&install_dir).unwrap();
+        std::fs::write(
+            install_dir.join("package.json"),
+            br#"{"name":"@snowluma/runtime","version":"2.4.2"}"#,
+        )
+        .unwrap();
+
+        assert_eq!(
+            detect_snowluma_version(data_root).as_deref(),
+            Some("2.4.2"),
+            "没有 .installed_tag 时回落到 package.json"
+        );
+    }
+
 
     #[test]
     fn data_root_prefers_programdata_primary_name() {
