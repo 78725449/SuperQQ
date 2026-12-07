@@ -51,7 +51,7 @@ pub struct SnowLumaComponent {
     /// framework 解压根(默认 <workspace>/snowluma)
     pub snowluma_dir: HostPath,
     /// GitHub release URL(直连形式),如
-    /// https://github.com/SnowLuma/SnowLuma/releases/download/v1.14.13/SnowLuma-v1.14.13-linux-x64.tar.gz
+    /// https://github.com/TomyJan/SnowLuma/releases/download/v1.14.13/SnowLuma-v1.14.13-linux-x64.tar.gz
     pub framework_url: String,
     /// 为空时使用 Desktop 的下载线路设置。
     pub mirror_prefixes: Vec<String>,
@@ -113,7 +113,7 @@ impl SnowLumaComponent {
             SnowLumaLinuxPackage::Lite => "-win-x64-lite.zip",
         };
         let url = format!(
-            "https://github.com/SnowLuma/SnowLuma/releases/download/{tag}/SnowLuma-{tag}{suffix}",
+            "https://github.com/TomyJan/SnowLuma/releases/download/{tag}/SnowLuma-{tag}{suffix}",
             tag = tag_str,
             suffix = asset_suffix
         );
@@ -207,7 +207,7 @@ impl SnowLumaComponent {
             id: ComponentId::SnowLuma,
             display_name: "SnowLuma".to_string(),
             description: "带 QQ 窗口的协议端".to_string(),
-            repo_url: Some("https://github.com/SnowLuma/SnowLuma".to_string()),
+            repo_url: Some("https://github.com/TomyJan/SnowLuma".to_string()),
             supported_targets: vec![
                 crate::types::SupportedTarget::new(Os::Windows, Locality::Local),
                 crate::types::SupportedTarget::new(Os::Windows, Locality::Remote),
@@ -1068,7 +1068,7 @@ mod tests {
     fn comp() -> SnowLumaComponent {
         SnowLumaComponent::new(
             HostPath::from_posix("/home/test/Napcat/snowluma-workspace"),
-            "https://github.com/SnowLuma/SnowLuma/releases/download/v1.2.3/SnowLuma-v1.2.3-linux-x64-lite.tar.gz",
+            "https://github.com/TomyJan/SnowLuma/releases/download/v1.2.3/SnowLuma-v1.2.3-linux-x64-lite.tar.gz",
         )
     }
 
@@ -1522,7 +1522,7 @@ mod tests {
         let c = SnowLumaComponent::for_windows(HostPath::from_posix("/x"), "v1.7.5");
         assert_eq!(
             c.framework_url,
-            "https://github.com/SnowLuma/SnowLuma/releases/download/v1.7.5/SnowLuma-v1.7.5-win-x64.zip"
+            "https://github.com/TomyJan/SnowLuma/releases/download/v1.7.5/SnowLuma-v1.7.5-win-x64.zip"
         );
     }
 

@@ -42,7 +42,7 @@ const NAPCAT_RELEASES_URL: &str = "https://api.github.com/repos/NapNeko/NapCatQQ
 // SnowLuma 上游 owner/repo(用户确认)仓库尚未正式 release 时返回 404 走 None
 // 回落,不影响整体 snapshot 返回
 const SNOWLUMA_RELEASES_URL: &str =
-    "https://api.github.com/repos/SnowLuma/SnowLuma/releases/latest";
+    "https://api.github.com/repos/TomyJan/SnowLuma/releases/latest";
 /// 同仓 Desktop + watch 共用;list 后按 tag 前缀分流,避免 watch-v* 污染 latest
 const DESKTOP_RELEASES_LIST_URL: &str =
     "https://api.github.com/repos/NapNeko/NapCatQQ-Desktop/releases?per_page=30";

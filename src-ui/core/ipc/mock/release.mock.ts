@@ -35,7 +35,7 @@ export const mockReleaseSnapshot: ReleaseSnapshot = {
         version: '1.9.2',
         tag: 'v1.9.2',
         published_at: BigInt(NOW - 86400 * 5),
-        html_url: 'https://github.com/SnowLuma/SnowLuma/releases/tag/v1.9.2',
+        html_url: 'https://github.com/TomyJan/SnowLuma/releases/tag/v1.9.2',
         release_notes: [
             '## SnowLuma v1.9.2',
             '',

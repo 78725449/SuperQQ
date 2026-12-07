@@ -38,7 +38,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         "napcat" => Box::new(NapCatComponent::new(base).with_tmp_dir(temporary)),
         "snowluma-lite" | "snowluma-full" => {
             let release: serde_json::Value = ncd_network::shared_client()
-                .get("https://api.github.com/repos/SnowLuma/SnowLuma/releases/latest")
+                .get("https://api.github.com/repos/TomyJan/SnowLuma/releases/latest")
                 .send()
                 .await?
                 .error_for_status()?
