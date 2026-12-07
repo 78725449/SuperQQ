@@ -39,7 +39,7 @@ export const DISCORD_WEBHOOK_BODY = `{
 export const BARK_WEBHOOK_BODY = `{
   "title": "账号状态通知：{event}",
   "body": "昵称：{nickname}\\nQQ：{uin}\\n状态：{event}\\n时间：{time}",
-  "group": "NapCatQQ Desktop"
+  "group": "SuperQQ"
 }`;
 
 export const DEFAULT_ONEBOT_MESSAGE = '【掉线通知】{nickname}({uin}) 状态={event} 时间={time}';

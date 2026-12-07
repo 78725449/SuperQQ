@@ -811,7 +811,7 @@ mod snowluma_plan_tests {
     #[test]
     fn snowluma_into_runtime_config_uses_data_root_as_working_dir() {
         let runtime_root = PathBuf::from("C:/SnowLumaRuntime");
-        let data_root = PathBuf::from("C:/ProgramData/NapCatQQ Desktop/snowluma");
+        let data_root = PathBuf::from("C:/ProgramData/SuperQQ/snowluma");
         let plan = RuntimeLaunchPlan::SnowLuma(SnowLumaLaunchPlan {
             runtime_root: runtime_root.clone(),
             snowluma_data_root: data_root.clone(),

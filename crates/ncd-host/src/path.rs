@@ -290,9 +290,9 @@ mod tests {
     fn windows_program_from_posix_path_converts_drive_form() {
         assert_eq!(
             HostPath::windows_program_from_posix(
-                "/c/ProgramData/NapCatQQ Desktop/components/NodeJs/node.exe"
+                "/c/ProgramData/SuperQQ/components/NodeJs/node.exe"
             ),
-            r"C:\ProgramData\NapCatQQ Desktop\components\NodeJs\node.exe"
+            r"C:\ProgramData\SuperQQ\components\NodeJs\node.exe"
         );
     }
 

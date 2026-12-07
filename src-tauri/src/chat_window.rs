@@ -283,7 +283,7 @@ pub fn chat_window_config(app: &AppHandle) -> Result<tauri::utils::config::Windo
         .cloned()
         .ok_or("主窗口配置缺失")?;
     conf.label = CHAT_WINDOW_LABEL.into();
-    conf.title = "聊天 - NapCatQQ Desktop".into();
+    conf.title = "聊天 - SuperQQ".into();
     conf.width = 880.0;
     conf.height = 700.0;
     conf.min_width = Some(480.0);

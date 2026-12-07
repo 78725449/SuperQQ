@@ -1,13 +1,13 @@
 <!--
-  Custom Tauri MSI template: HKCU product key is Software\NapCatQQ Desktop
+  Custom Tauri MSI template: HKCU product key is Software\SuperQQ
   (no manufacturer segment; personal project).
   ARP Publisher still uses Manufacturer from tauri.conf.json publisher.
-  Product DataRoot contract: HKLM\SOFTWARE\NapCatQQ-Desktop
+  Product DataRoot contract: HKLM\SOFTWARE\SuperQQ
   (v2-orphan-cleanup.wxs + product_registry.rs).
 
   Handlebars note: do NOT put mustache tokens in comments.
   A single backslash before a mustache eats the expression; registry Key
-  attributes need a doubled backslash so the MSI gets Software\NapCatQQ Desktop.
+  attributes need a doubled backslash so the MSI gets Software\SuperQQ.
   Directory Name uses a plain product_name mustache and is fine.
 -->
 <?if $(sys.BUILDARCH)="x86"?>

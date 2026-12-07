@@ -146,7 +146,7 @@ mod tests {
             )
             .expect("create test window")
         });
-        set_taskbar_identity(window.0, "com.napcatqq.desktop.Development").expect("set identity");
+        set_taskbar_identity(window.0, "com.superqq.desktop.Development").expect("set identity");
         let store: IPropertyStore =
             unsafe { SHGetPropertyStoreForWindow(window.0) }.expect("read store");
         let key = PROPERTYKEY {
@@ -158,6 +158,6 @@ mod tests {
             .expect("UTF-16 identity");
         unsafe { PropVariantClear(&mut value) }.expect("release property value");
         unsafe { store.SetValue(&key, &Default::default()) }.expect("clear window property");
-        assert_eq!(stored, "com.napcatqq.desktop.Development");
+        assert_eq!(stored, "com.superqq.desktop.Development");
     }
 }

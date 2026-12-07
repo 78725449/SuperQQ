@@ -407,14 +407,14 @@ mod tests {
 
     #[test]
     fn installer_cache_path_is_stable() {
-        let dir = HostPath::from_windows(r"C:\ProgramData\NapCatQQ Desktop\runtime\cache\vcredist");
+        let dir = HostPath::from_windows(r"C:\ProgramData\SuperQQ\runtime\cache\vcredist");
         let a = installer_cache_path(&dir);
         let b = installer_cache_path(&dir);
         assert_eq!(a, b);
         assert!(a.as_posix().ends_with("VC_redist.x64.exe"));
         assert_eq!(
             a.render(PathStyle::Windows),
-            r"C:\ProgramData\NapCatQQ Desktop\runtime\cache\vcredist\VC_redist.x64.exe"
+            r"C:\ProgramData\SuperQQ\runtime\cache\vcredist\VC_redist.x64.exe"
         );
     }
 

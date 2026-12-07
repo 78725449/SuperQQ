@@ -386,7 +386,7 @@ fn prune_desktop_backup_zips(keep: usize) {
         .filter(|p| {
             p.is_file()
                 && p.file_name().and_then(|n| n.to_str()).is_some_and(|n| {
-                    n.starts_with("NapCatQQ-Desktop-backup-2x-") && n.ends_with(".zip")
+                    n.starts_with("SuperQQ-backup-2x-") && n.ends_with(".zip")
                 })
         })
         .map(|p| {
@@ -796,7 +796,7 @@ fn backup_user_data_to_desktop(root: &Path) -> Result<PathBuf, ConsolidateError>
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.subsec_nanos())
         .unwrap_or(0);
-    let zip_path = desktop.join(format!("NapCatQQ-Desktop-backup-2x-{stamp}-{nanos}.zip"));
+    let zip_path = desktop.join(format!("SuperQQ-backup-2x-{stamp}-{nanos}.zip"));
 
     let file = fs::File::create(&zip_path).map_err(|e| ConsolidateError::Backup(e.to_string()))?;
     let mut zip = ZipWriter::new(file);
@@ -874,7 +874,7 @@ fn backup_user_data_to_desktop(root: &Path) -> Result<PathBuf, ConsolidateError>
     if files.is_empty() {
         zip.start_file("README.txt", opts)
             .map_err(|e| ConsolidateError::Backup(e.to_string()))?;
-        zip.write_all(b"NapCatQQ Desktop data backup (no user config files found)\n")
+        zip.write_all(b"SuperQQ data backup (no user config files found)\n")
             .map_err(|e| ConsolidateError::Backup(e.to_string()))?;
     } else {
         for (abs, name) in files {

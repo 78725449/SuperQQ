@@ -298,7 +298,7 @@ pub async fn fetch_versions(name: &str, base: Option<&str>) -> Result<PackageVer
         .map_err(|e| format!("HTTP 客户端创建失败：{e}"))?;
     let resp = client
         .get(&url)
-        .header("User-Agent", "NapCatQQ-Desktop")
+        .header("User-Agent", "SuperQQ")
         .send()
         .await
         .map_err(|e| format!("请求 PyPI 失败：{e}"))?;

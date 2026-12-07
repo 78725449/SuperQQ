@@ -1924,7 +1924,7 @@ mod tests {
 
     #[test]
     fn windows_installer_cache_path_is_stable_across_pids() {
-        let dir = HostPath::from_windows(r"C:\ProgramData\NapCatQQ Desktop\runtime\cache\qq");
+        let dir = HostPath::from_windows(r"C:\ProgramData\SuperQQ\runtime\cache\qq");
         let a = windows_installer_cache_path(&dir, "9.9.31");
         let b = windows_installer_cache_path(&dir, "9.9.31");
         assert_eq!(a, b);

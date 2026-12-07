@@ -21,7 +21,7 @@ pub fn prepare_windows_toast_identity(app: &tauri::AppHandle) {
         .config()
         .product_name
         .clone()
-        .unwrap_or_else(|| "NapCatQQ Desktop".to_string());
+        .unwrap_or_else(|| "SuperQQ".to_string());
     let exe_for_thread = exe.clone();
     std::thread::spawn(move || {
         if let Err(err) = ensure_start_menu_shortcut_hidden(&exe_for_thread, &product) {

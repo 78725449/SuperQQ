@@ -252,7 +252,7 @@ mod tests {
             id: ComponentId::NapCat,
             display_name: "NapCat".to_string(),
             description: "无 QQ 窗口的协议端".to_string(),
-            repo_url: Some("https://github.com/NapNeko/NapCatQQ".to_string()),
+            repo_url: Some("https://github.com/78725449/NapCatQQ".to_string()),
             supported_targets: vec![
                 SupportedTarget::new(ncd_host::Os::Windows, ncd_host::Locality::Local),
                 SupportedTarget::new(ncd_host::Os::Linux, ncd_host::Locality::Remote),

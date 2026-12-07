@@ -11,11 +11,11 @@ if (-not (Test-Path -LiteralPath $MsiPath)) {
 }
 
 $ExpectedUpgradeCode = "{5EBD6A58-1B0A-4700-B16F-7E3D7D62949D}"
-$ExpectedProductName = "NapCatQQ Desktop"
+$ExpectedProductName = "SuperQQ"
 $ExpectedManufacturer = "Qiao"
 # zh-CN LCID; see tauri-bundler languages.json + bundle.windows.wix.language
 $ExpectedProductLanguage = "2052"
-$MainExeName = "NapCatQQ-Desktop.exe"
+$MainExeName = "SuperQQ.exe"
 $MaxExtractedFiles = 40
 
 function Get-MsiProperties {

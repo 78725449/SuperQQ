@@ -15,7 +15,7 @@ pub fn configure_network() -> Result<(), Box<dyn std::error::Error>> {
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|| "/etc/ssl/certs/ca-certificates.crt".into());
     let mut builder = reqwest::Client::builder()
-        .user_agent("NapCatQQ-Desktop-Linux-Install-Smoke")
+        .user_agent("SuperQQ-Linux-Install-Smoke")
         .connect_timeout(std::time::Duration::from_secs(15))
         .gzip(false);
     for certificate in reqwest::Certificate::from_pem_bundle(&std::fs::read(bundle)?)? {

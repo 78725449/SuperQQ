@@ -10,7 +10,7 @@ use ts_rs::TS;
 pub enum NodeSourceKind {
     /// SnowLuma 自身解压包内置的 node
     Bundled,
-    /// 独立 Node.js 组件（由 NapCatQQ Desktop 独立下载安装）
+    /// 独立 Node.js 组件（由 SuperQQ 独立下载安装）
     Component,
     /// 环境变量 PATH 中的 node
     SystemPath,

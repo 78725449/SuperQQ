@@ -159,7 +159,7 @@ pub fn apply_metrics_to_environment(env: &mut BTreeMap<String, String>, plan: &M
 /// 调用方须保证 NCD_METRICS_* 已在同一 environment 中（先于进程启动）。
 ///
 /// Windows 注意两点，否则 node 在 preload 阶段 Function._load 直接崩：
-/// 1. 路径含空格必须加引号（data_root 常为 `NapCatQQ Desktop`）
+/// 1. 路径含空格必须加引号（data_root 常为 `SuperQQ`）
 /// 2. 反斜杠会被 NODE_OPTIONS 解析当转义吃掉（`C:\P...` → `C:P...`），
 ///    必须改成正斜杠 `C:/ProgramData/...`
 pub fn merge_node_options_require(env: &mut BTreeMap<String, String>, probe: &Path) {
@@ -358,14 +358,14 @@ mod tests {
 
     #[test]
     fn merge_node_options_quotes_paths_with_spaces() {
-        let probe = PathBuf::from(r"C:\ProgramData\NapCatQQ Desktop\metrics\ncd-ob11-stats.cjs");
+        let probe = PathBuf::from(r"C:\ProgramData\SuperQQ\metrics\ncd-ob11-stats.cjs");
         let mut env = BTreeMap::new();
         merge_node_options_require(&mut env, &probe);
         let opts = env.get("NODE_OPTIONS").expect("NODE_OPTIONS set");
         // 正斜杠 + 引号：避免反斜杠被 NODE_OPTIONS 当转义、空格被拆 argv
         assert_eq!(
             opts,
-            r#"--require "C:/ProgramData/NapCatQQ Desktop/metrics/ncd-ob11-stats.cjs""#
+            r#"--require "C:/ProgramData/SuperQQ/metrics/ncd-ob11-stats.cjs""#
         );
     }
 }

@@ -15,7 +15,7 @@ export const SplashStatus: React.FC<{ refs: SplashRefs }> = ({ refs }) => (
                 ref={refs.titleRef}
                 className="bg-gradient-to-r from-text via-brand-200 to-text bg-clip-text text-xl font-semibold tracking-tight text-transparent drop-shadow-sm"
             >
-                NapCatQQ Desktop
+                SuperQQ
             </h1>
             <div ref={refs.subRef} className="flex items-center gap-2 text-sm text-text-secondary">
                 <span className="ndf-splash-pulse-dot" aria-hidden />

@@ -12,9 +12,9 @@ pub async fn tray_tooltip_text(app: &AppHandle) -> String {
     let state = app.state::<crate::AppState>();
     let running = state.bot_manager.active_count().await;
     let mut line = if running == 0 {
-        "NapCatQQ Desktop · 后台待命".to_string()
+        "SuperQQ · 后台待命".to_string()
     } else {
-        format!("NapCatQQ Desktop · {running} 个 Bot 运行中")
+        format!("SuperQQ · {running} 个 Bot 运行中")
     };
     if lightweight::is_lightweight_mode() {
         line.push_str(" · 轻量");

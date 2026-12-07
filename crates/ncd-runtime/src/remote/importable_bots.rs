@@ -163,7 +163,7 @@ mod tests {
         inventory.home = r"C:\Users\owner".into();
         inventory.selected.home = inventory.home.clone();
         inventory.selected.napcat_root =
-            Some(r"C:\ProgramData\NapCatQQ Desktop\remote\users\owner\components\NapCatQQ".into());
+            Some(r"C:\ProgramData\SuperQQ\remote\users\owner\components\NapCatQQ".into());
         let rows = collect_importable_remote_bots(&[windows], &[]);
         assert_eq!(rows.len(), 2);
         assert!(rows.iter().all(|row| row.server_id == "win"

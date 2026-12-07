@@ -13,11 +13,11 @@
 use std::path::{Path, PathBuf};
 
 /// Run 键下的值名(与 productName 对齐,卸载/排障可按名查找)
-pub const AUTOSTART_VALUE_NAME: &str = "NapCatQQ Desktop";
+pub const AUTOSTART_VALUE_NAME: &str = "SuperQQ";
 
 /// 安装树主程序文件名(与 Cargo [[bin]] / WiX Path 一致)
 #[cfg(windows)]
-const MAIN_EXE_NAME: &str = "NapCatQQ-Desktop.exe";
+const MAIN_EXE_NAME: &str = "SuperQQ.exe";
 
 #[cfg(windows)]
 const RUN_SUBKEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
@@ -44,7 +44,7 @@ pub fn apply_launch_on_startup(enabled: bool) -> Result<(), String> {
 pub fn apply_launch_on_startup(enabled: bool) -> Result<(), String> {
     let entry = dirs::config_dir()
         .ok_or("无法确定用户配置目录")?
-        .join("autostart/com.napcatqq.desktop.desktop");
+        .join("autostart/com.superqq.desktop.desktop");
     if !enabled {
         return match std::fs::remove_file(&entry) {
             Ok(()) => Ok(()),
@@ -60,7 +60,7 @@ pub fn apply_launch_on_startup(enabled: bool) -> Result<(), String> {
         .unwrap_or_else(current_exe_path)?;
     let command = desktop_exec(&exe);
     let contents = format!(
-        "[Desktop Entry]\nType=Application\nName=NapCatQQ Desktop\nExec={command}\nTerminal=false\n"
+        "[Desktop Entry]\nType=Application\nName=SuperQQ\nExec={command}\nTerminal=false\n"
     );
     let directory = entry.parent().ok_or("自启动目录无效")?;
     std::fs::create_dir_all(directory).map_err(|e| format!("创建自启动目录失败: {e}"))?;
@@ -194,8 +194,8 @@ mod tests {
 
     #[test]
     fn format_run_command_quotes_when_path_has_spaces() {
-        let cmd = format_run_command(Path::new(r"C:\Program Files\NapCatQQ Desktop\app.exe"));
-        assert_eq!(cmd, r#""C:\Program Files\NapCatQQ Desktop\app.exe""#);
+        let cmd = format_run_command(Path::new(r"C:\Program Files\SuperQQ\app.exe"));
+        assert_eq!(cmd, r#""C:\Program Files\SuperQQ\app.exe""#);
     }
 
     #[test]

@@ -485,7 +485,7 @@ mod tests {
         let workload = command(
             r"C:\Windows\System32\OpenSSH\ssh.exe".into(),
             &HostPath::from_windows(
-                r"C:\ProgramData\NapCatQQ Desktop\remote\users\owner\links\one",
+                r"C:\ProgramData\SuperQQ\remote\users\owner\links\one",
             ),
             &dial,
             ResidentForward::ExposeApp { app_port: 3000 },
@@ -505,7 +505,7 @@ mod tests {
                 .contains(&"StrictHostKeyChecking=yes".into())
         );
         assert!(workload.command.args.contains(&"BatchMode=yes".into()));
-        assert!(workload.command.args.contains(&r#"UserKnownHostsFile="C:/ProgramData/NapCatQQ Desktop/remote/users/owner/links/one/known_hosts""#.into()));
+        assert!(workload.command.args.contains(&r#"UserKnownHostsFile="C:/ProgramData/SuperQQ/remote/users/owner/links/one/known_hosts""#.into()));
         assert!(!workload.service_owned);
         assert!(workload.restart_on_failure);
     }

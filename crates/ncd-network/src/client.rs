@@ -13,7 +13,7 @@ use crate::error::NetworkError;
 pub use crate::settings::validate_network_settings;
 
 const DEFAULT_USER_AGENT: &str = concat!(
-    "NapCatQQ-Desktop/",
+    "SuperQQ/",
     env!("CARGO_PKG_VERSION"),
     " (ncd-network)"
 );

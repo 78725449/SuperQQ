@@ -55,10 +55,10 @@ mod tests {
 
     #[test]
     fn generates_valid_openssh_pair() {
-        let pair = generate_ed25519("napcatqq-desktop@test").unwrap();
+        let pair = generate_ed25519("superqq@test").unwrap();
         assert!(pair.private_openssh.contains("OPENSSH PRIVATE KEY"));
         assert!(pair.public_line.starts_with("ssh-ed25519 "));
-        assert!(pair.public_line.contains("napcatqq-desktop@test"));
+        assert!(pair.public_line.contains("superqq@test"));
     }
 
     #[test]

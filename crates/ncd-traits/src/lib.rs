@@ -1,4 +1,4 @@
-//! ncd-traits:NapCatQQ-Desktop 的 Layer 2 接口契约
+//! ncd-traits:SuperQQ 的 Layer 2 接口契约
 //!
 //! 本 crate 只定义 trait + 必要的关联类型,不提供具体实现(LocalConfigStore /
 //! SecretStoreImpl 等)在下游 crate 里完成

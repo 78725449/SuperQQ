@@ -50,7 +50,7 @@ export const DesktopExitGate: React.FC = () => {
                 <DialogHeader>
                     <DialogTitle>退出程序？</DialogTitle>
                     <DialogDescription>
-                        将关闭 NapCatQQ Desktop。
+                        将关闭 SuperQQ。
                         {remoteHint ? ` ${remoteHint}` : ''}
                     </DialogDescription>
                 </DialogHeader>

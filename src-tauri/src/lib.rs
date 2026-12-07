@@ -179,12 +179,12 @@ pub fn run() {
     tracing::info!(
         target: "ncd_tauri",
         data_root = %data_root.display(),
-        "NapCatQQ Desktop 进程已启动"
+        "SuperQQ 进程已启动"
     );
     desktop_log::write_session_line(
         "INFO",
         "ncd::desktop",
-        &format!("NapCatQQ Desktop 已启动，data_root={}", data_root.display()),
+        &format!("SuperQQ 已启动，data_root={}", data_root.display()),
     );
     let runtime = runtime::AppRuntime::new(&data_root, event_bus.clone());
     let runtime_watcher = runtime.clone();

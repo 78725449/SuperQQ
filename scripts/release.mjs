@@ -79,7 +79,7 @@ async function cmdShip(versionPlain, { push, yes }) {
     // 允许「先 draft 再 release」：仅本版策展 + 版本三处可脏，其它改动仍拦截
     const allowedDirty = new Set([...VERSION_FILES, curatedRel]);
 
-    console.log(`[ship] NapCatQQ Desktop ${versionPlain} → ${tagName}`);
+    console.log(`[ship] SuperQQ ${versionPlain} → ${tagName}`);
     console.log(`[ship] push=${push ? 'yes' : 'no（默认）'} yes=${yes ? 'yes' : 'no'}`);
     console.log('');
 
@@ -199,7 +199,7 @@ async function cmdShip(versionPlain, { push, yes }) {
     const sha = git(['rev-parse', '--short', 'HEAD']);
     console.log(`[ok] commit ${sha}`);
 
-    git(['tag', '-a', tagName, '-m', `NapCatQQ Desktop ${versionPlain}`]);
+    git(['tag', '-a', tagName, '-m', `SuperQQ ${versionPlain}`]);
     console.log(`[ok] 本地 tag ${tagName}`);
 
     if (push) {
@@ -207,7 +207,7 @@ async function cmdShip(versionPlain, { push, yes }) {
         git(['push', 'origin', 'HEAD'], { inherit: true });
         git(['push', 'origin', tagName], { inherit: true });
         console.log('[ok] 已推送。Release Desktop 应由 tag 触发');
-        console.log('     https://github.com/NapNeko/NapCatQQ-Desktop/actions');
+        console.log('     https://github.com/78725449/SuperQQ/actions');
     } else {
         console.log('');
         console.log('[ok] 本地发版完成（未 push，对齐旧版默认）');
@@ -301,7 +301,7 @@ function cmdPrepare(versionPlain, { allowDirty, tag }) {
     console.log(`[ok] prepare 通过 → ${tagName}`);
     if (tag) {
         if (dirty) fail('--tag 要求工作区干净');
-        git(['tag', '-a', tagName, '-m', `NapCatQQ Desktop ${versionPlain}`], { inherit: true });
+        git(['tag', '-a', tagName, '-m', `SuperQQ ${versionPlain}`], { inherit: true });
         console.log(`[ok] 已创建本地 tag ${tagName}（未 push）`);
     }
 }

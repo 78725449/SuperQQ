@@ -1,9 +1,9 @@
 [Desktop Entry]
 Categories=Utility;
 Comment=NapCatQQ / SnowLuma desktop console
-Exec=NapCatQQ-Desktop
-Icon=NapCatQQ-Desktop
-Name=NapCatQQ Desktop
+Exec=SuperQQ
+Icon=SuperQQ
+Name=SuperQQ
 NoDisplay=true
 Terminal=false
 Type=Application

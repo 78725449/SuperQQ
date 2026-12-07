@@ -82,11 +82,11 @@ pub fn attach_tray(app: &AppHandle) -> Result<(), String> {
 
     let builder = TrayIconBuilder::with_id(TRAY_ID)
         .icon(icon.clone())
-        .tooltip("NapCatQQ Desktop")
+        .tooltip("SuperQQ")
         .on_tray_icon_event(crate::tray_panel::handle_tray_icon_event);
     // AppIndicator 把 title 作为面板文字标签；Linux 只显示图标。
     #[cfg(not(target_os = "linux"))]
-    let builder = builder.title("NapCatQQ Desktop");
+    let builder = builder.title("SuperQQ");
     // Linux 的 AppIndicator 不投递鼠标事件，恢复窗口和退出必须有系统菜单入口。
     #[cfg(target_os = "linux")]
     let builder = builder
@@ -134,7 +134,7 @@ pub fn attach_tray(app: &AppHandle) -> Result<(), String> {
             app,
             &tray,
             icon,
-            "NapCatQQ Desktop",
+            "SuperQQ",
             move |event| match event.button {
                 tauri::tray::MouseButton::Left => {
                     let app = panel_app.clone();

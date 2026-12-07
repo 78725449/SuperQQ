@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const RELEASES_DIR = path.join(ROOT, 'docs', 'releases');
-const REPO_DEFAULT = 'NapNeko/NapCatQQ-Desktop';
+const REPO_DEFAULT = '78725449/SuperQQ';
 const QQ_GROUP = 'https://qm.qq.com/q/8UK5ecfDyw';
 
 // 正文里的隐藏标记，GitHub 和应用内更新日志都不显示 HTML 注释。
@@ -67,9 +67,9 @@ const AI_DEFAULTS = {
     temperature: 0.2,
 };
 
-const AI_SYSTEM_PROMPT = `# NapCatQQ Desktop 发布说明生成器
+const AI_SYSTEM_PROMPT = `# SuperQQ 发布说明生成器
 
-你是 NapCatQQ Desktop 的发布说明生成器。根据 commit / 文件变更，写**用户向**策展正文。
+你是 SuperQQ 的发布说明生成器。根据 commit / 文件变更，写**用户向**策展正文。
 
 ## 规则
 
@@ -215,7 +215,7 @@ async function cmdDraft({ kind, versionPlain, tag, curatedPath, force, repo, noA
 /**
  * 正文从上到下：本版重点 → 下载 → 分类更新内容 →（页脚）全部提交、遇到问题、完整变更。
  *
- * Release 标题已经是「NapCatQQ Desktop x.y.z」，正文不再重复产品名和版本号。
+ * Release 标题已经是「SuperQQ x.y.z」，正文不再重复产品名和版本号。
  * 下载块放在前面给直链，Assets 区排在长正文下面还混着校验文件，不好找。
  * 应用内更新日志会跳过下载块和页脚，见 release-notes-markdown.ts。
  */
@@ -253,7 +253,7 @@ function assetUrl(repo, tag, name) {
 }
 
 function desktopDownload({ versionPlain, tag, repo }) {
-    const msi = `NapCatQQ-Desktop-${versionPlain}-x64.msi`;
+    const msi = `SuperQQ-${versionPlain}-x64.msi`;
     return [
         '### 📦 下载',
         '',
@@ -261,9 +261,9 @@ function desktopDownload({ versionPlain, tag, repo }) {
         '',
         '适用于 Windows 10 / Server 2016 及以上。已装旧版的直接覆盖安装，Bot、远端主机和配置都会保留；也可以在应用里「检查更新」一键升级。',
         '',
-        `Linux x64：[Debian / Ubuntu 安装包](${assetUrl(repo, tag, `NapCatQQ-Desktop-${versionPlain}-amd64.deb`)}) · [AppImage](${assetUrl(repo, tag, `NapCatQQ-Desktop-${versionPlain}-x86_64.AppImage`)})。需图形桌面；Linux 请下载新版安装包升级。`,
+        `Linux x64：[Debian / Ubuntu 安装包](${assetUrl(repo, tag, `SuperQQ-${versionPlain}-amd64.deb`)}) · [AppImage](${assetUrl(repo, tag, `SuperQQ-${versionPlain}-x86_64.AppImage`)})。需图形桌面；Linux 请下载新版安装包升级。`,
         '',
-        `文件名固定的同款安装包：[NapCatQQ-Desktop-x64.msi](${assetUrl(repo, tag, 'NapCatQQ-Desktop-x64.msi')})（给脚本用） · 校验和：[SHA256SUMS](${assetUrl(repo, tag, 'SHA256SUMS')})`,
+        `文件名固定的同款安装包：[SuperQQ-x64.msi](${assetUrl(repo, tag, 'SuperQQ-x64.msi')})（给脚本用） · 校验和：[SHA256SUMS](${assetUrl(repo, tag, 'SHA256SUMS')})`,
     ];
 }
 
@@ -463,7 +463,7 @@ async function generateAiCuratedCore({ kind, versionPlain, tag, prev, config }) 
     }
 
     const product =
-        kind === 'watch' ? 'ncd-watch（远端监控二进制）' : 'NapCatQQ Desktop（Windows / Linux 桌面控制台）';
+        kind === 'watch' ? 'ncd-watch（远端监控二进制）' : 'SuperQQ（Windows / Linux 桌面控制台）';
     const userPrompt = `产品: ${product}
 当前版本: ${tag}
 上一版本: ${prev || '(无)'}
@@ -548,8 +548,8 @@ function chatHeaders(config) {
         Authorization: `Bearer ${config.apiKey}`,
         'Content-Type': 'application/json',
         Accept: 'application/json, text/event-stream',
-        'HTTP-Referer': 'https://github.com/NapNeko/NapCatQQ-Desktop',
-        'X-Title': 'NapCatQQ-Desktop release-notes',
+        'HTTP-Referer': 'https://github.com/78725449/SuperQQ',
+        'X-Title': 'SuperQQ release-notes',
     };
 }
 
@@ -688,7 +688,7 @@ function sanitizeAiOutput(content) {
     text = text.replace(/^```(?:markdown|md)?\s*/i, '');
     text = text.replace(/\s*```$/i, '');
     // 去掉与 shell 重复的大标题
-    text = text.replace(/^#+\s+NapCatQQ Desktop[^\n]*\n+/i, '');
+    text = text.replace(/^#+\s+SuperQQ[^\n]*\n+/i, '');
     text = text.replace(/^#+\s+ncd-watch[^\n]*\n+/i, '');
     return text.trim();
 }
@@ -698,7 +698,7 @@ function stripCuratedBoilerplate(raw) {
     let text = raw.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
     text = text.replace(/<!--[\s\S]*?-->/g, '').trim();
     // 若作者写了与 shell 重复的一级/二级标题，去掉首行标题
-    text = text.replace(/^#+\s+NapCatQQ Desktop[^\n]*\n+/i, '');
+    text = text.replace(/^#+\s+SuperQQ[^\n]*\n+/i, '');
     text = text.replace(/^#+\s+ncd-watch[^\n]*\n+/i, '');
     // 策展里若手写了完整提交记录，页脚还会再拼一次
     text = text
@@ -711,11 +711,11 @@ function stripCuratedBoilerplate(raw) {
 
 /**
  * 统一策展正文的版式：
- * - 旧策展文件开头的 `**NapCatQQ Desktop x.y.z**` 和 Release 标题重复，去掉
+ * - 旧策展文件开头的 `**SuperQQ x.y.z**` 和 Release 标题重复，去掉
  * - 「### 更新内容」下面就是全部内容，这层标题多余；去掉后把 #### 分类提一级
  */
 function tidyCurated(text) {
-    let t = text.replace(/^\*\*(NapCatQQ Desktop|ncd-watch)\s+v?[\d.]+[^*\n]*\*\*[ \t]*\n+/i, '');
+    let t = text.replace(/^\*\*(SuperQQ|ncd-watch)\s+v?[\d.]+[^*\n]*\*\*[ \t]*\n+/i, '');
     if (/^###\s+更新内容\s*$/m.test(t)) {
         t = t.replace(/^###\s+更新内容\s*\n+/m, '').replace(/^####\s+/gm, '### ');
     }

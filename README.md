@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="src-ui/assets/logo.png" alt="NapCatQQ Desktop Logo" width="104" />
+<img src="src-ui/assets/logo.png" alt="SuperQQ Logo" width="104" />
 
-# NapCatQQ Desktop
+# SuperQQ
 
 **NapCatQQ / SnowLuma 的 Windows / Linux 桌面控制台**
 
 从部署 Bot、对接应用端，到聊天、截图和调试，在一个窗口里完成。
 
-[![Release](https://img.shields.io/github/v/release/NapNeko/NapCatQQ-Desktop?style=flat-square&color=FF875B)](https://github.com/NapNeko/NapCatQQ-Desktop/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/NapNeko/NapCatQQ-Desktop/total?style=flat-square)](https://github.com/NapNeko/NapCatQQ-Desktop/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/NapNeko/NapCatQQ-Desktop/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/NapNeko/NapCatQQ-Desktop/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/NapNeko/NapCatQQ-Desktop?style=flat-square)](LICENSE)
-[![Stars](https://img.shields.io/github/stars/NapNeko/NapCatQQ-Desktop?style=flat-square)](https://github.com/NapNeko/NapCatQQ-Desktop/stargazers)
+[![Release](https://img.shields.io/github/v/release/78725449/SuperQQ?style=flat-square&color=FF875B)](https://github.com/78725449/SuperQQ/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/78725449/SuperQQ/total?style=flat-square)](https://github.com/78725449/SuperQQ/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/78725449/SuperQQ/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/78725449/SuperQQ/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/78725449/SuperQQ?style=flat-square)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/78725449/SuperQQ?style=flat-square)](https://github.com/78725449/SuperQQ/stargazers)
 
-**[项目官网](https://napneko.github.io/NapCatQQ-Desktop/)** · **[下载安装包](https://github.com/NapNeko/NapCatQQ-Desktop/releases/latest)** · **[使用文档](https://napneko.github.io/NapCatQQ-Desktop/docs/)** · **[更新日志](https://napneko.github.io/NapCatQQ-Desktop/changelog/)** · **[加入 QQ 群](https://qm.qq.com/q/8UK5ecfDyw)**
+**[项目官网](https://github.com/78725449/SuperQQ)** · **[下载安装包](https://github.com/78725449/SuperQQ/releases/latest)** · **[使用文档](https://github.com/78725449/SuperQQ/tree/main/docs)** · **[更新日志](https://github.com/78725449/SuperQQ/releases)** · **[加入 QQ 群](https://qm.qq.com/q/8UK5ecfDyw)**
 
 [界面预览](#界面预览) · [主要功能](#主要功能) · [安装与开始使用](#安装与开始使用) · [文档](#文档) · [参与开发](#参与开发)
 
@@ -44,10 +44,10 @@
 
 ### 部署与管理 Bot
 
-- **双协议端**：管理 [NapCatQQ](https://github.com/NapNeko/NapCatQQ) 和 [SnowLuma](https://github.com/SnowLuma/SnowLuma)，查看运行状态、登录状态与日志，编辑 OneBot 连接。
+- **双协议端**：管理 [NapCatQQ](https://github.com/78725449/NapCatQQ) 和 [SnowLuma](https://github.com/78725449/SnowLuma)，查看运行状态、登录状态与日志，编辑 OneBot 连接。
 - **本机与远端**：本机 Windows / Linux 原生运行；通过 SSH 管理远端 Linux，支持原生运行和 Docker 部署。
 - **组件安装**：在界面里安装、更新运行时与框架，查看依赖和任务进度；QQ 可单独安装一份，减少对日常使用的系统 QQ 的影响。
-- **运行监控**：查看主机 CPU、内存、磁盘及 Bot 指标，配置自动重启、掉线通知；远端可安装 [ncd-watch](https://napneko.github.io/NapCatQQ-Desktop/docs/watch/)，在 Desktop 退出后继续值守。
+- **运行监控**：查看主机 CPU、内存、磁盘及 Bot 指标，配置自动重启、掉线通知；远端可安装 [ncd-watch](https://github.com/78725449/SuperQQ/blob/main/docs/watch/README.md)，在 Desktop 退出后继续值守。
 
 | 运行位置            | NapCatQQ | SnowLuma |
 | :------------------ | :------: | :------: |
@@ -73,7 +73,7 @@ Desktop 客户端支持 Windows / Linux x64。Linux 本机原生 Bot 需要图�
 | Koishi              | 配置表单、插件树与连接管理               |
 | TRSS-Yunzai（云崽） | 实例、配置与 OneBot 对接                 |
 
-配置和运行面板按各框架能力提供，部分操作需要实例运行并能连接其 WebUI。应用端框架使用原生部署，可对接原生或 Docker Bot；跨机与容器对接按拓扑建立转发，可用方式以界面选项为准。见 [应用端使用指南](https://napneko.github.io/NapCatQQ-Desktop/docs/apps/)。
+配置和运行面板按各框架能力提供，部分操作需要实例运行并能连接其 WebUI。应用端框架使用原生部署，可对接原生或 Docker Bot；跨机与容器对接按拓扑建立转发，可用方式以界面选项为准。见 [应用端使用指南](https://github.com/78725449/SuperQQ/blob/main/docs/apps/README.md)。
 
 ### 聊天、媒体与截图
 
@@ -83,7 +83,7 @@ Desktop 客户端支持 Windows / Linux x64。Linux 本机原生 Bot 需要图�
 - **原生截图**：默认 `Ctrl+Alt+S`，支持框选、标注、撤销重做、复制、保存和双向滚动长截图。截图可加入聊天草稿，也可设置成只复制，完成后不拉起聊天窗口。
 - **账号托盘**：按账号开启后台接收、头像托盘和消息提醒；群聊可单独设免打扰。
 
-聊天与截图可以在「设置 → 功能」统一关闭。后台接收和账号托盘需按账号启用。见 [聊天与截图指南](https://napneko.github.io/NapCatQQ-Desktop/docs/chat/)。
+聊天与截图可以在「设置 → 功能」统一关闭。后台接收和账号托盘需按账号启用。见 [聊天与截图指南](https://github.com/78725449/SuperQQ/blob/main/docs/chat/README.md)。
 
 ### 调试与运维工具
 
@@ -92,15 +92,15 @@ Desktop 客户端支持 Windows / Linux x64。Linux 本机原生 Bot 需要图�
 - **服务器间迁移**：从 Bot 卡片菜单预检并迁移协议端与关联应用，保留源目录，支持登录检查和回退。适用范围见 [迁移指南](docs/user/bot-migration.md)。
 - **内嵌终端**：本机、远端主机、Bot 和应用端实例都有入口，支持多标签、分屏、文件栏与常用命令。默认 `Ctrl+反引号` 打开。
 - **配置备份**：导出 / 导入配置 ZIP，覆盖 Bot、服务器、应用实例、框架配置和界面偏好；导入前校验并备份现有配置。
-- **桌面体验**：明暗主题、侧栏样式、托盘、轻量模式和应用内更新。程序与数据分开存放，Windows 默认数据根为 `%ProgramData%\NapCatQQ Desktop`，Linux 默认为 `~/.local/share/NapCatQQ Desktop`（遵循 `XDG_DATA_HOME`），也可从设置中迁移。
+- **桌面体验**：明暗主题、侧栏样式、托盘、轻量模式和应用内更新。程序与数据分开存放，Windows 默认数据根为 `%ProgramData%\SuperQQ`，Linux 默认为 `~/.local/share/SuperQQ`（遵循 `XDG_DATA_HOME`），也可从设置中迁移。
 
 ## 安装与开始使用
 
 ### 下载
 
-1. 打开 [最新 Desktop 发布页](https://github.com/NapNeko/NapCatQQ-Desktop/releases/latest)。
-2. Windows 下载 `NapCatQQ-Desktop-<版本>-x64.msi`；Linux x64 下载 `.deb` 或 `.AppImage`。
-3. Windows 双击安装；Debian / Ubuntu 使用 `sudo apt install ./NapCatQQ-Desktop-<版本>-amd64.deb`，AppImage 添加执行权限后运行。
+1. 打开 [最新 Desktop 发布页](https://github.com/78725449/SuperQQ/releases/latest)。
+2. Windows 下载 `SuperQQ-<版本>-x64.msi`；Linux x64 下载 `.deb` 或 `.AppImage`。
+3. Windows 双击安装；Debian / Ubuntu 使用 `sudo apt install ./SuperQQ-<版本>-amd64.deb`，AppImage 添加执行权限后运行。
 
 | 项目       | 要求                                                      |
 | :--------- | :-------------------------------------------------------- |
@@ -121,25 +121,25 @@ Linux 托盘需桌面环境提供 AppIndicator 支持（GNOME 可安装相应扩
 4. **启动并登录**：启动 Bot，按协议端提供的 WebUI 或 QQ 登录入口完成登录，查看卡片状态和日志。
 5. **按需扩展**：进入「聊天」，或在「应用端」创建实例并对接；接口问题可从 Bot 卡片进入调试台。
 
-完整步骤与常见问题见 [使用文档](https://napneko.github.io/NapCatQQ-Desktop/docs/)。
+完整步骤与常见问题见 [使用文档](https://github.com/78725449/SuperQQ/tree/main/docs)。
 
 ### 升级与备份
 
 Windows 可以直接安装新版 MSI 覆盖升级，也可从应用内检查更新；Linux 安装新版 deb 或替换 AppImage。升级前建议在「设置 → 数据」导出一份配置 ZIP。
 
-配置包不包含组件程序、插件程序、数据库和聊天消息记录，也不包含系统密钥库中的凭据；配置文件中已有的 token、API Key 等会随原文件保存。迁移到另一台机器时，仍需安装运行环境并核对路径。见 [备份与恢复](https://napneko.github.io/NapCatQQ-Desktop/docs/backup/)。
+配置包不包含组件程序、插件程序、数据库和聊天消息记录，也不包含系统密钥库中的凭据；配置文件中已有的 token、API Key 等会随原文件保存。迁移到另一台机器时，仍需安装运行环境并核对路径。见 [备份与恢复](https://github.com/78725449/SuperQQ/blob/main/docs/backup/README.md)。
 
 ## 文档
 
 | 要做什么                   | 从这里开始                                                        |
 | :------------------------- | :---------------------------------------------------------------- |
-| 了解功能、体验交互演示     | [项目官网](https://napneko.github.io/NapCatQQ-Desktop/)             |
-| 安装、创建 Bot、备份与排错 | [使用文档](https://napneko.github.io/NapCatQQ-Desktop/docs/)         |
-| 管理应用端与 OneBot 对接   | [应用端实例](https://napneko.github.io/NapCatQQ-Desktop/docs/apps/)  |
-| 聊天、群文件、截图与托盘   | [聊天与截图](https://napneko.github.io/NapCatQQ-Desktop/docs/chat/)  |
-| 部署远端 Linux             | [远端管理](https://napneko.github.io/NapCatQQ-Desktop/docs/remote-linux/) |
-| Desktop 关闭后继续远端值守 | [ncd-watch](https://napneko.github.io/NapCatQQ-Desktop/docs/watch/)   |
-| 查看版本更新               | [更新日志](https://napneko.github.io/NapCatQQ-Desktop/changelog/)    |
+| 了解功能、体验交互演示     | [项目官网](https://github.com/78725449/SuperQQ)             |
+| 安装、创建 Bot、备份与排错 | [使用文档](https://github.com/78725449/SuperQQ/tree/main/docs)         |
+| 管理应用端与 OneBot 对接   | [应用端实例](https://github.com/78725449/SuperQQ/blob/main/docs/apps/README.md)  |
+| 聊天、群文件、截图与托盘   | [聊天与截图](https://github.com/78725449/SuperQQ/blob/main/docs/chat/README.md)  |
+| 部署远端 Linux             | [远端管理](https://github.com/78725449/SuperQQ/blob/main/docs/remote-linux/README.md) |
+| Desktop 关闭后继续远端值守 | [ncd-watch](https://github.com/78725449/SuperQQ/blob/main/docs/watch/README.md)   |
+| 查看版本更新               | [更新日志](https://github.com/78725449/SuperQQ/releases)    |
 | 阅读或修改代码             | [贡献指南](CONTRIBUTING.md) · [代码地图](docs/context/codemap.md) |
 | 查找其他文档               | [文档索引](docs/README.md)                                        |
 
@@ -148,28 +148,28 @@ Windows 可以直接安装新版 MSI 覆盖升级，也可从应用内检查更�
 技术栈为 **Rust + Tauri 2 + React + TypeScript**，界面使用 Tailwind CSS 与 Radix UI。Windows / Linux 开发环境准备、检查命令、架构约定和 PR 说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ```powershell
-git clone https://github.com/NapNeko/NapCatQQ-Desktop.git
-cd NapCatQQ-Desktop
+git clone https://github.com/78725449/SuperQQ.git
+cd SuperQQ
 pnpm.cmd install --frozen-lockfile
 pnpm.cmd run tauri:dev
 ```
 
 Linux 使用 `pnpm` 执行同样的命令。只看界面可运行 `pnpm.cmd run dev`，打开 `http://localhost:1420`。浏览器预览使用演示数据，真实 Bot、SSH、原生截图和终端需在 Tauri 应用中验证。
 
-当前维护主线为 `main`；旧 Python / PySide6 实现保留在 [`v1`](https://github.com/NapNeko/NapCatQQ-Desktop/tree/v1) 分支。
+当前维护主线为 `main`；旧 Python / PySide6 实现保留在 [`v1`](https://github.com/78725449/SuperQQ/tree/v1) 分支。
 
 ## 反馈与社区
 
-- **问题与建议**：[GitHub Issues](https://github.com/NapNeko/NapCatQQ-Desktop/issues)。请附 Desktop 版本、协议端版本、运行方式、复现步骤和相关日志；贴出前隐藏 token、密码及密钥。
+- **问题与建议**：[GitHub Issues](https://github.com/78725449/SuperQQ/issues)。请附 Desktop 版本、协议端版本、运行方式、复现步骤和相关日志；贴出前隐藏 token、密码及密钥。
 - **交流**：[加入 QQ 群](https://qm.qq.com/q/8UK5ecfDyw)。
-- **协议端文档**：[NapCat 文档](https://napneko.github.io/) · [SnowLuma](https://github.com/SnowLuma/SnowLuma)。
+- **协议端文档**：[NapCat 文档](https://github.com/78725449/NapCatQQ) · [SnowLuma](https://github.com/78725449/SnowLuma)。
 
 ## 致谢
 
-感谢 [NapCatQQ](https://github.com/NapNeko/NapCatQQ)、[SnowLuma](https://github.com/SnowLuma/SnowLuma)，以及 Tauri、Rust、React 和各应用端框架的开发者，也感谢提交 Issue、PR 和参与测试的朋友。
+感谢 [NapCatQQ](https://github.com/78725449/NapCatQQ)、[SnowLuma](https://github.com/78725449/SnowLuma)，以及 Tauri、Rust、React 和各应用端框架的开发者，也感谢提交 Issue、PR 和参与测试的朋友。
 
-<a href="https://github.com/NapNeko/NapCatQQ-Desktop/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=NapNeko/NapCatQQ-Desktop" alt="项目贡献者" />
+<a href="https://github.com/78725449/SuperQQ/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=78725449/SuperQQ" alt="项目贡献者" />
 </a>
 
 > ### 🙏 特别鸣谢

@@ -430,12 +430,12 @@ mod tests {
 
     #[test]
     fn managed_binary_only_on_windows() {
-        let dir = HostPath::from_windows(r"C:\ProgramData\NapCatQQ Desktop\components\Git");
+        let dir = HostPath::from_windows(r"C:\ProgramData\SuperQQ\components\Git");
         assert_eq!(
             GitComponent::managed_binary_path_for_os(&dir, Os::Windows)
                 .unwrap()
                 .as_posix(),
-            "/c/ProgramData/NapCatQQ Desktop/components/Git/cmd/git.exe"
+            "/c/ProgramData/SuperQQ/components/Git/cmd/git.exe"
         );
         assert!(GitComponent::managed_binary_path_for_os(&dir, Os::Linux).is_none());
     }

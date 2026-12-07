@@ -190,7 +190,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           tag_name: ${{ needs.resolve.outputs.tag_name }}
           target_commitish: ${{ github.sha }}
-          name: NapCatQQ Desktop ${{ needs.resolve.outputs.version_plain }}
+          name: SuperQQ ${{ needs.resolve.outputs.version_plain }}
           body_path: ${{ steps.notes.outputs.NOTES_PATH }}
           # 仓库首页的 Latest 只给 Desktop;release-ncd-watch.yml 那边是 false
           make_latest: "true"

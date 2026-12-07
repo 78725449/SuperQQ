@@ -1,4 +1,4 @@
-//! ncd-component:NapCatQQ-Desktop 的"组件"抽象
+//! ncd-component:SuperQQ 的"组件"抽象
 //!
 //! 把"装什么"(NapCat / SnowLuma / QQ / Node / noVNC / Desktop 自身 / ncd-watch)
 //! 抽成统一的 [Component] trait,与 [ncd_host::Host] trait 正交

@@ -41,7 +41,7 @@
 | `cargo test -p ncd-config --lib system_secret_store:: -- --test-threads=2` | 2 项通过 |
 | `cargo test -p ncd-runtime --lib onebot_debug:: -- --test-threads=2` | 165 项通过 |
 | `cargo check -p ncd-tauri --all-targets` | 通过 |
-| `web` 的 `/` 与 `/NapCatQQ-Desktop/` 构建及文档检查 | 两种路径均通过；26 篇文档、129/129 功能覆盖项、1983 个链接与资源引用 |
+| `web` 的 `/` 与 `/SuperQQ/` 构建及文档检查 | 两种路径均通过；26 篇文档、129/129 功能覆盖项、1983 个链接与资源引用 |
 | 改动范围内 Rust 格式与 diff 空白检查 | 通过 |
 
 Rust 命令仅在本次进程中清空 `RUSTC_WRAPPER`，不改变用户的持久编译配置。上述 237 项测试包括临时文件、Mock 和本机 HTTP/socket 检查，不代表真实 Bot 验收。

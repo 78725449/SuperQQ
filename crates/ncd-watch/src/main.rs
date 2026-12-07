@@ -15,7 +15,7 @@ use tracing_subscriber::EnvFilter;
 #[command(
     name = "ncd-watch",
     version,
-    about = "Remote host watcher for NapCatQQ Desktop offline webhooks"
+    about = "Remote host watcher for SuperQQ offline webhooks"
 )]
 struct Cli {
     /// 安装根目录(默认 $HOME/ncd-watch)

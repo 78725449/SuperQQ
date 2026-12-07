@@ -67,7 +67,7 @@ export function devEnvironment(env = process.env, platform = process.platform, w
         ...env,
         CARGO_TARGET_DIR: path.win32.join(
             env.LOCALAPPDATA || tmpdir(),
-            'NapCatQQ Desktop',
+            'SuperQQ',
             'cargo-targets',
             id,
         ),

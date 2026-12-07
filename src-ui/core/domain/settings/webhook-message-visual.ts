@@ -32,7 +32,7 @@ export const TEMPLATE_VARS: ReadonlyArray<{
 ];
 
 const DISCORD_EMBED_COLOR = 15158332;
-const DEFAULT_BARK_GROUP = 'NapCatQQ Desktop';
+const DEFAULT_BARK_GROUP = 'SuperQQ';
 
 export function emptyVisualFields(): WebhookVisualFields {
     return {

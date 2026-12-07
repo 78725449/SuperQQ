@@ -81,7 +81,7 @@ function tree(groupId: string): Tree {
                       [
                           '/mock-release',
                           [
-                              file('NapCatQQ-Desktop-3.3.0.msi', 61_337_600, 4, lin),
+                              file('SuperQQ-3.3.0.msi', 61_337_600, 4, lin),
                               file('更新日志.txt', 3_120, 4, lin),
                           ],
                       ],

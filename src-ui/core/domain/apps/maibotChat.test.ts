@@ -246,7 +246,7 @@ describe('chatFrames', () => {
         expect(frame.data).toEqual({
             user_id: 'ncd_desktop',
             user_name: '人类',
-            client: { type: 'launcher', name: 'NapCatQQ Desktop', version: '3.2.2' },
+            client: { type: 'launcher', name: 'SuperQQ', version: '3.2.2' },
             restore: true,
         });
     });

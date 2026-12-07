@@ -31,7 +31,7 @@ const OUT_DIR = path.join(ROOT, 'crates', 'ncd-onebot', 'src', 'catalog', 'snaps
 // 上游产物都放在开发机固定位置。git worktree 里 .references/ 是被忽略的、不会带过来，
 // 所以 SnowLuma 目录除了本仓库还要认主 checkout
 const NAPCAT_DOCS_API_DIR = 'D:/NapCat-Project/NapCatDocs/src/api';
-const MAIN_CHECKOUT = 'D:/NapCat-Project/NapCatQQ-Desktop-V1';
+const MAIN_CHECKOUT = 'D:/NapCat-Project/SuperQQ-V1';
 const SNOWLUMA_REPO_RELATIVE = '.references/SnowLuma';
 const SNOWLUMA_CATALOG_RELATIVE = 'packages/mcp/src/generated/catalog.json';
 

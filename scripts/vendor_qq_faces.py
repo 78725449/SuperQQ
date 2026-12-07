@@ -20,7 +20,7 @@ MAX_EDGE = 64
 
 
 def fetch(url: str, limit: int) -> bytes:
-    request = Request(url, headers={"User-Agent": "NapCatQQ-Desktop-QQFace-vendor"})
+    request = Request(url, headers={"User-Agent": "SuperQQ-QQFace-vendor"})
     with urlopen(request, timeout=30) as response:
         body = response.read(limit + 1)
     if len(body) > limit:

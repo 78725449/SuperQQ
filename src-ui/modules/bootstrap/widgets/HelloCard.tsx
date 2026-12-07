@@ -148,7 +148,7 @@ export const HelloCard: React.FC<HelloCardProps> = ({
 
                     <button
                         type="button"
-                        onClick={() => openExternal('https://github.com/NapNeko/NapCatQQ-Desktop')}
+                        onClick={() => openExternal('https://github.com/78725449/SuperQQ')}
                         className="inline-flex items-center gap-1 text-[var(--text-hero-accent)] hover:underline cursor-pointer select-none"
                     >
                         <ThumbsUp size={12} strokeWidth={2} />

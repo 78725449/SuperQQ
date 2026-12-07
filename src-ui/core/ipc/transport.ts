@@ -1,4 +1,4 @@
-// NapCatQQ Desktop - IPC Transport
+// SuperQQ - IPC Transport
 //
 // 这是 Tauri IPC 的最薄壳：只暴露 invoke / listen / isTauri，不带任何业务字符串。
 // 业务命令名只允许出现在 `core/services/*.service.ts`。

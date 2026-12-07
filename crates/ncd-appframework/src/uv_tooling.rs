@@ -397,7 +397,7 @@ async fn recover_python_link_failure(
     let restart = if host.locality() == Locality::Remote {
         "重启远端安装会话或服务后重试"
     } else {
-        "从托盘彻底退出 NapCatQQ Desktop 后重新打开并重试"
+        "从托盘彻底退出 SuperQQ 后重新打开并重试"
     };
     Err(ActionError::install_step(
         "python",

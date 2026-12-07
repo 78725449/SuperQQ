@@ -60,9 +60,9 @@ impl DesktopSelfComponent {
     pub fn info() -> crate::types::ComponentInfo {
         crate::types::ComponentInfo {
             id: ComponentId::DesktopSelf,
-            display_name: "NapCatQQ Desktop".to_string(),
+            display_name: "SuperQQ".to_string(),
             description: "本控制台，可检查更新".to_string(),
-            repo_url: Some("https://github.com/NapNeko/NapCatQQ-Desktop".to_string()),
+            repo_url: Some("https://github.com/78725449/SuperQQ".to_string()),
             supported_targets: vec![
                 crate::types::SupportedTarget::new(Os::Windows, Locality::Local),
                 crate::types::SupportedTarget::new(Os::Linux, Locality::Local),
@@ -142,7 +142,7 @@ mod tests {
     fn comp() -> DesktopSelfComponent {
         DesktopSelfComponent::new(
             "0.1.0",
-            HostPath::from_windows(r"C:\Program Files\NapCatQQ Desktop\NapCatQQ-Desktop.exe"),
+            HostPath::from_windows(r"C:\Program Files\SuperQQ\SuperQQ.exe"),
         )
     }
 

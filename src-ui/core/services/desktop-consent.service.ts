@@ -11,13 +11,13 @@ const MOCK_PAYLOAD: DesktopAgreementsPayload = {
     documents: [
         {
             id: 'eula',
-            title: 'NapCatQQ Desktop 最终用户许可协议（EULA）',
+            title: 'SuperQQ 最终用户许可协议（EULA）',
             declared_version: '1.0',
             text: '# 浏览器预览\n\n非 Tauri 环境下不强制协议门禁。',
         },
         {
             id: 'privacy',
-            title: 'NapCatQQ Desktop 隐私与数据处理说明',
+            title: 'SuperQQ 隐私与数据处理说明',
             declared_version: '1.0',
             text: '# 浏览器预览\n\n隐私说明仅在桌面端完整展示。',
         },

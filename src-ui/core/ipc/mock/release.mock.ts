@@ -13,7 +13,7 @@ export const mockReleaseSnapshot: ReleaseSnapshot = {
         version: '4.20.0',
         tag: 'v4.20.0',
         published_at: BigInt(NOW - 86400 * 3),
-        html_url: 'https://github.com/NapNeko/NapCatQQ/releases/tag/v4.20.0',
+        html_url: 'https://github.com/78725449/NapCatQQ/releases/tag/v4.20.0',
         release_notes: [
             '## 修复',
             '',
@@ -35,7 +35,7 @@ export const mockReleaseSnapshot: ReleaseSnapshot = {
         version: '1.9.2',
         tag: 'v1.9.2',
         published_at: BigInt(NOW - 86400 * 5),
-        html_url: 'https://github.com/TomyJan/SnowLuma/releases/tag/v1.9.2',
+        html_url: 'https://github.com/78725449/SnowLuma/releases/tag/v1.9.2',
         release_notes: [
             '## SnowLuma v1.9.2',
             '',
@@ -50,9 +50,9 @@ export const mockReleaseSnapshot: ReleaseSnapshot = {
         version: '3.0.0',
         tag: 'v3.0.0',
         published_at: BigInt(NOW - 86400),
-        html_url: 'https://github.com/NapNeko/NapCatQQ-Desktop/releases/tag/v3.0.0',
+        html_url: 'https://github.com/78725449/SuperQQ/releases/tag/v3.0.0',
         release_notes: [
-            '## NapCatQQ Desktop v3.0.0',
+            '## SuperQQ v3.0.0',
             '',
             '### 新架构',
             '',
@@ -69,7 +69,7 @@ export const mockReleaseSnapshot: ReleaseSnapshot = {
         version: '0.2.0',
         tag: 'watch-v0.2.0',
         published_at: BigInt(NOW - 86400 * 2),
-        html_url: 'https://github.com/NapNeko/NapCatQQ-Desktop/releases/tag/watch-v0.2.0',
+        html_url: 'https://github.com/78725449/SuperQQ/releases/tag/watch-v0.2.0',
         release_notes: [
             '## ncd-watch 0.2.0',
             '',

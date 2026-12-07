@@ -1,4 +1,4 @@
-// NapCatQQ Desktop UI - Core Types
+// SuperQQ UI - Core Types
 
 import type { LocalVersionSnapshot } from './generated/domain/LocalVersionSnapshot';
 import type { DataLayoutConsolidateSnapshot } from './generated/domain/DataLayoutConsolidateSnapshot';

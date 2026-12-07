@@ -18,7 +18,7 @@ import type { ReleaseInfoView } from '../../core/domain/release/normalize';
 export interface ReleaseNotesDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
-    /** 组件展示名，如 NapCat / SnowLuma / NapCatQQ Desktop */
+    /** 组件展示名，如 NapCat / SnowLuma / SuperQQ */
     componentLabel: string;
     release: ReleaseInfoView | null;
 }

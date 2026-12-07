@@ -1,6 +1,6 @@
 //! V2 MSI 安装目录孤儿清理(窄白名单)
 //!
-//! V2 PyInstaller onedir 在 `Program Files\NapCatQQ Desktop\_internal\` 下放
+//! V2 PyInstaller onedir 在 `Program Files\SuperQQ\_internal\` 下放
 //! 整棵 Python/Qt 运行时。V3 近单 EXE,MSI MajorUpgrade 一般会卸掉旧产品,
 //! 但文件锁/未登记残留时 `_internal` 可能还在。
 //!
@@ -34,9 +34,9 @@ const LEGACY_ORPHAN_NAMES: &[&str] = &[
     "guild1.db-wal",
 ];
 
-const MAIN_EXE_NAME: &str = "NapCatQQ-Desktop.exe";
+const MAIN_EXE_NAME: &str = "SuperQQ.exe";
 
-/// 3.0.0 模板转义错误留下的字面量键(不是 `Software\NapCatQQ Desktop`)
+/// 3.0.0 模板转义错误留下的字面量键(不是 `Software\SuperQQ`)
 #[cfg(any(windows, test))]
 const BROKEN_HKCU_PRODUCT_KEY: &str = r"Software{{product_name}}";
 
@@ -289,21 +289,21 @@ mod tests {
         let internal = root.path().join("_internal");
         fs::create_dir_all(internal.join("PySide6")).unwrap();
         fs::write(internal.join("python312.dll"), b"x").unwrap();
-        fs::write(root.path().join("NapCatQQ-Desktop.exe"), b"exe").unwrap();
+        fs::write(root.path().join("SuperQQ.exe"), b"exe").unwrap();
         fs::create_dir_all(root.path().join("keep_me")).unwrap();
 
         let report = purge_legacy_install_orphans_in(root.path());
         assert_eq!(report.removed, vec!["_internal".to_string()]);
         assert!(report.failed.is_empty());
         assert!(!internal.exists());
-        assert!(root.path().join("NapCatQQ-Desktop.exe").exists());
+        assert!(root.path().join("SuperQQ.exe").exists());
         assert!(root.path().join("keep_me").exists());
     }
 
     #[test]
     fn removes_guild_sqlite_sidecars() {
         let root = tempfile::tempdir().unwrap();
-        fs::write(root.path().join("NapCatQQ-Desktop.exe"), b"exe").unwrap();
+        fs::write(root.path().join("SuperQQ.exe"), b"exe").unwrap();
         fs::write(root.path().join("guild1.db"), b"db").unwrap();
         fs::write(root.path().join("guild1.db-shm"), b"shm").unwrap();
         fs::write(root.path().join("guild1.db-wal"), b"wal").unwrap();
@@ -315,7 +315,7 @@ mod tests {
         assert!(report.removed.contains(&"guild1.db-wal".to_string()));
         assert!(!root.path().join("guild1.db").exists());
         assert!(root.path().join("keep.me").exists());
-        assert!(root.path().join("NapCatQQ-Desktop.exe").exists());
+        assert!(root.path().join("SuperQQ.exe").exists());
     }
 
     #[test]
@@ -324,18 +324,18 @@ mod tests {
         let icons = root.path().join("icons");
         fs::create_dir_all(icons.join("tray")).unwrap();
         fs::write(icons.join("tray").join("tray-32.png"), b"x").unwrap();
-        fs::write(root.path().join("NapCatQQ-Desktop.exe"), b"exe").unwrap();
+        fs::write(root.path().join("SuperQQ.exe"), b"exe").unwrap();
 
         let report = purge_legacy_install_orphans_in(root.path());
         assert!(report.removed.contains(&"icons".to_string()));
         assert!(!icons.exists());
-        assert!(root.path().join("NapCatQQ-Desktop.exe").exists());
+        assert!(root.path().join("SuperQQ.exe").exists());
     }
 
     #[test]
     fn noop_when_no_orphans() {
         let root = tempfile::tempdir().unwrap();
-        fs::write(root.path().join("NapCatQQ-Desktop.exe"), b"exe").unwrap();
+        fs::write(root.path().join("SuperQQ.exe"), b"exe").unwrap();
         let report = purge_legacy_install_orphans_in(root.path());
         assert!(report.removed.is_empty());
         assert!(report.failed.is_empty());
@@ -362,7 +362,7 @@ mod tests {
             assert!(!is_safe_install_dir(Path::new("D:\\")));
             // 至少一层目录名才允许
             assert!(is_safe_install_dir(Path::new(
-                r"C:\Program Files\NapCatQQ Desktop"
+                r"C:\Program Files\SuperQQ"
             )));
         }
     }
@@ -374,7 +374,7 @@ mod tests {
         assert!(!is_safe_orphan_name(".."));
         assert!(!is_safe_orphan_name(r"..\Windows"));
         assert!(!is_safe_orphan_name(r"foo\bar"));
-        assert!(!is_safe_orphan_name("NapCatQQ-Desktop.exe"));
+        assert!(!is_safe_orphan_name("SuperQQ.exe"));
         assert!(is_safe_orphan_name("_internal"));
         assert!(is_safe_orphan_name("guild1.db"));
     }

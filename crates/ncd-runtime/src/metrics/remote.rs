@@ -413,14 +413,14 @@ mod tests {
     #[test]
     fn windows_shared_probe_uses_target_drive_paths() {
         let paths = RemoteMetricsPaths {
-            home: "/c/ProgramData/NapCatQQ Desktop/remote/users/owner".into(),
-            probe_script: "C:\\ProgramData\\NapCatQQ Desktop\\remote\\users\\owner\\ncd-watch\\metrics\\ncd-ob11-stats.cjs".into(),
+            home: "/c/ProgramData/SuperQQ/remote/users/owner".into(),
+            probe_script: "C:\\ProgramData\\SuperQQ\\remote\\users\\owner\\ncd-watch\\metrics\\ncd-ob11-stats.cjs".into(),
             stats_out: String::new(), nodes_path: String::new(), interval_ms: 1000,
         };
         let environment = paths.env_map_for_snowluma();
         assert_eq!(
             environment["NCD_METRICS_REGISTRY_DIR"],
-            "C:/ProgramData/NapCatQQ Desktop/remote/users/owner/ncd-watch/metrics/snowluma-shared"
+            "C:/ProgramData/SuperQQ/remote/users/owner/ncd-watch/metrics/snowluma-shared"
         );
         assert!(environment["NODE_OPTIONS"].contains("ncd-ob11-stats.cjs"));
     }

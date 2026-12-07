@@ -4,7 +4,7 @@
 //!
 //! 安装流程:
 //! 1. 下载 NapCat.Shell.zip(默认
-//!    https://github.com/NapNeko/NapCatQQ/releases/latest/download/NapCat.Shell.zip)
+//!    https://github.com/78725449/NapCatQQ/releases/latest/download/NapCat.Shell.zip)
 //! 2. 上传到远端 <tmp>/
 //! 3. 解压到 <tmp>/NapCat/(中间 staging,匹配官方 unzip -d ./NapCat)
 //! 4. 拷贝到 <install_base>/opt/QQ/resources/app/app_launcher/napcat/(target_folder)
@@ -32,7 +32,7 @@ use crate::types::{ComponentId, DetectedVersion, LaunchArgs, VerifyReport};
 
 /// 默认 NapCat.Shell.zip 下载源(GitHub Release 永久 latest 链接)
 pub const DEFAULT_NAPCAT_URL: &str =
-    "https://github.com/NapNeko/NapCatQQ/releases/latest/download/NapCat.Shell.zip";
+    "https://github.com/78725449/NapCatQQ/releases/latest/download/NapCat.Shell.zip";
 
 /// NapCat 部署模式
 ///
@@ -188,7 +188,7 @@ impl NapCatComponent {
             id: ComponentId::NapCat,
             display_name: "NapCat".to_string(),
             description: "无 QQ 窗口的协议端".to_string(),
-            repo_url: Some("https://github.com/NapNeko/NapCatQQ".to_string()),
+            repo_url: Some("https://github.com/78725449/NapCatQQ".to_string()),
             supported_targets: vec![
                 crate::types::SupportedTarget::new(Os::Windows, Locality::Local),
                 crate::types::SupportedTarget::new(Os::Windows, Locality::Remote),
@@ -1075,7 +1075,7 @@ mod tests {
     #[test]
     fn default_url_points_to_github_latest() {
         let c = comp();
-        assert!(c.download_url.contains("github.com/NapNeko/NapCatQQ"));
+        assert!(c.download_url.contains("github.com/78725449/NapCatQQ"));
         assert!(c.download_url.contains("NapCat.Shell.zip"));
     }
 
@@ -1104,14 +1104,14 @@ mod tests {
     #[test]
     fn windows_constructor_uses_flat_install_base() {
         let c = NapCatComponent::for_windows(HostPath::from_windows(
-            r"C:\ProgramData\NapCatQQ Desktop\runtime\NapCatQQ",
+            r"C:\ProgramData\SuperQQ\runtime\NapCatQQ",
         ));
         assert!(matches!(c.mode, PlatformMode::Windows));
         // 扁平模式下 napcat.mjs 直接落在 install_base_dir 根下,
         // 不走 opt/QQ/resources/app/app_launcher/napcat 嵌套
         assert_eq!(
             c.napcat_mjs_for_mode().render(ncd_host::PathStyle::Windows),
-            r"C:\ProgramData\NapCatQQ Desktop\runtime\NapCatQQ\napcat.mjs"
+            r"C:\ProgramData\SuperQQ\runtime\NapCatQQ\napcat.mjs"
         );
         // tmp_dir 默认在 install_dir 下子目录,不污染 /tmp
         assert!(c.tmp_dir.as_posix().ends_with("/_tmp"));
@@ -1350,10 +1350,10 @@ mod tests {
         async fn windows_path_renders_back_to_real_filesystem() {
             // 防回归:HostPath::from_windows 之后 render(Windows) 必须还原成
             // C:\... 形式,LocalWindowsHost 才能落到正确文件系统位置
-            let p = HostPath::from_windows(r"C:\ProgramData\NapCatQQ Desktop\runtime\NapCatQQ");
+            let p = HostPath::from_windows(r"C:\ProgramData\SuperQQ\runtime\NapCatQQ");
             assert_eq!(
                 p.render(PathStyle::Windows),
-                r"C:\ProgramData\NapCatQQ Desktop\runtime\NapCatQQ"
+                r"C:\ProgramData\SuperQQ\runtime\NapCatQQ"
             );
         }
     }

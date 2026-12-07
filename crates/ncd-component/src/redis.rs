@@ -583,10 +583,10 @@ mod tests {
 
     #[test]
     fn managed_binary_layout() {
-        let win = HostPath::from_windows(r"C:\ProgramData\NapCatQQ Desktop\components\Redis");
+        let win = HostPath::from_windows(r"C:\ProgramData\SuperQQ\components\Redis");
         assert_eq!(
             RedisComponent::managed_binary_path_for_os(&win, Os::Windows).as_posix(),
-            "/c/ProgramData/NapCatQQ Desktop/components/Redis/redis-server.exe"
+            "/c/ProgramData/SuperQQ/components/Redis/redis-server.exe"
         );
         let remote = RedisComponent::default_remote_install_dir("/home/u");
         assert_eq!(remote.as_posix(), "/home/u/ncd/tools/valkey");

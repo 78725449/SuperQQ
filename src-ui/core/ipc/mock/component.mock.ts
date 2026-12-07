@@ -27,7 +27,7 @@ export const mockComponentCatalog: ComponentInfo[] = [
         id: 'napcat',
         display_name: 'NapCat',
         description: '无 QQ 窗口的协议端',
-        repo_url: 'https://github.com/NapNeko/NapCatQQ',
+        repo_url: 'https://github.com/78725449/NapCatQQ',
         supported_targets: [
             { os: 'windows', locality: 'local' },
             { os: 'linux', locality: 'remote' },
@@ -39,7 +39,7 @@ export const mockComponentCatalog: ComponentInfo[] = [
         id: 'snowluma',
         display_name: 'SnowLuma',
         description: '带 QQ 窗口的协议端',
-        repo_url: 'https://github.com/TomyJan/SnowLuma',
+        repo_url: 'https://github.com/78725449/SnowLuma',
         supported_targets: [
             { os: 'windows', locality: 'local' },
             { os: 'linux', locality: 'remote' },
@@ -134,7 +134,7 @@ export const mockComponentCatalog: ComponentInfo[] = [
         display_name: 'NCD Watch',
         description: '本控制台关闭后仍可告警',
 
-        repo_url: 'https://github.com/NapNeko/NapCatQQ-Desktop',
+        repo_url: 'https://github.com/78725449/SuperQQ',
         supported_targets: [{ os: 'linux', locality: 'remote' }],
         // 与 Desktop 同属产品侧 SelfApp，不是 QQ/Node 运行时依赖
         category: 'self_app',
@@ -142,7 +142,7 @@ export const mockComponentCatalog: ComponentInfo[] = [
     },
     {
         id: 'desktop_self',
-        display_name: 'NapCatQQ Desktop',
+        display_name: 'SuperQQ',
         description: '本控制台，可检查更新',
         repo_url: null,
         supported_targets: [

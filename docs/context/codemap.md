@@ -2,7 +2,7 @@
 
 > 接手任务先查这张表锁域，再在闭包内搜/改。  
 > 生成：2026-07-09 | 路径最近一次逐条核对：2026-09-29（`4eb35382`） | 主体迁移已完成  
-> 旧 Python 对照根：**`.references/NapCatQQ-Desktop-main`**（不是 `legacy-python/`）
+> 旧 Python 对照根：**`.references/SuperQQ-main`**（不是 `legacy-python/`）
 
 ## 怎么用
 
@@ -76,7 +76,7 @@ flowchart TB
 | `crates/ncd-test-support/` | 测试 fixture / mock |
 | `src-tauri/` | Tauri 薄壳：bootstrap、commands、tray、lightweight |
 | `src-ui/` | React UI：app / modules / hooks / core / shared |
-| `.references/NapCatQQ-Desktop-main/` | 旧 PySide6 实现（只读对照） |
+| `.references/SuperQQ-main/` | 旧 PySide6 实现（只读对照） |
 | `.references/SnowLuma/`、`NapCatQQ/` 等 | 上游/周边参考（只读） |
 | `.claude/` | 本地 AI 状态/KB/plan（gitignore） |
 | `docs/context/` | 给人/Agent 的活上下文：本 codemap、后端能力速查 `capabilities.md`、前端分层 `frontend.md`、踩坑 `lessons.md` |
@@ -91,7 +91,7 @@ flowchart TB
 | 关注点 | 主路径 |
 |--------|--------|
 | 数据根解析 | `src-tauri/src/bootstrap.rs`（`resolve_data_root`：Windows 为 `NCD_DATA_ROOT` → **HKCU** DataRoot → **HKLM** DataRoot → ProgramData；Linux 为 `NCD_DATA_ROOT` → XDG 配置目录迁移指针 → XDG 数据目录） |
-| 产品路径注册表 | `src-tauri/src/product_registry.rs`（HKLM 机器默认 + **HKCU 用户迁移指针** `write_user_data_root`）+ `src-tauri/wix/v2-orphan-cleanup.wxs`（HKLM DataRoot 机器默认；WiX3 无 NeverOverwrite）+ `src-tauri/wix/main.wxs`（HKCU `Software\NapCatQQ Desktop`；模板须 `Software\\{{product_name}}`）+ `legacy_install_cleanup.rs` |
+| 产品路径注册表 | `src-tauri/src/product_registry.rs`（HKLM 机器默认 + **HKCU 用户迁移指针** `write_user_data_root`）+ `src-tauri/wix/v2-orphan-cleanup.wxs`（HKLM DataRoot 机器默认；WiX3 无 NeverOverwrite）+ `src-tauri/wix/main.wxs`（HKCU `Software\SuperQQ`；模板须 `Software\\{{product_name}}`）+ `legacy_install_cleanup.rs` |
 | 数据根整树迁移 | `crates/ncd-runtime/src/data/relocate.rs` + `ncd-domain` `data_root_migrate.rs` + `src-tauri/src/commands/data_root_migrate.rs` + UI `DataRootMigrateDialog` / `DataTab`；活 plan `.claude/plan/data-root-relocate.md` |
 | 下载缓存清理 | `ncd-runtime/src/data/{cache,cache_fs}.rs` + `ncd-domain/src/cache_cleanup.rs` + `commands/cache_cleanup.rs` + UI `CacheCleanupDialog` / `useCacheCleanup`；`ComponentExecutor` 持有共享服务，安装/更新持读租约至整个任务结束，清理/迁移持独占租约；Windows 以 `tmp/.ncd-download-cache.lock` 的共享模式保护同数据目录的其他实例；新缓存通过 `DataPaths` 落 `cache/{installers,updates,downloads}`，历史路径按白名单扫描 |
 | 启动快照 | `src-tauri/src/bootstrap.rs` + `ncd-domain` `bootstrap.rs` |
@@ -104,10 +104,10 @@ flowchart TB
 | 配置迁移 / 旧目录发现 | `ncd-config`（migration/app/bot/legacy_discovery/path_probe）；server profile 在 `ncd-server`；runtime 旧路径 re-export |
 | Desktop 用户协议 / 隐私 | `src-tauri/legal/{EULA,PRIVACY}.md` + `src-tauri/src/desktop_consent.rs` + `commands/desktop_consent.rs`；前端 `desktop-consent.service.ts` / `useDesktopConsentGate` / `DesktopConsentDialog`；**启动进主界面即 gate**（不同意退出）；`start/upsert/batch_start` command 强制 `ensure_accepted`（`DESKTOP_CONSENT_REQUIRED`）；未同意时 bootstrap 跳过 auto_start；同意落 `data_root/config/desktop-consent.json`；**同意键 = 各文档声明版本**（`eula@1.3+privacy@1.2`，改正文不升版则不重弹），正文归一化换行后再算 `contentHash`（只记录，不判定），旧 content-hash 记录（LF/CRLF 两种）仍视为已同意；正文与指纹进程内 OnceLock 缓存 |
 | 新手引导（可选） | `src-tauri/src/desktop_onboarding.rs` + `commands/desktop_onboarding.rs`；前端 `desktop-onboarding.service.ts` / `useOnboardingGate` / `OnboardingDialog` / `onboardingHost`；**consent 通过后**弹「了解 / 跳过」（门禁式，无 X）；设置·关于「重新查看入门」；**只认** `data_root/config/desktop-onboarding.json` 的 status，不探测 bot.json |
-解析：`NCD_DATA_ROOT` → `HKCU\SOFTWARE\NapCatQQ-Desktop\DataRoot`（用户迁移，无 UAC）→ `HKLM\…\DataRoot`（MSI 机器默认；启动缺键补写；用户权威在 HKCU）→ ProgramData。业务模块禁止硬编码 ProgramData/LocalAppData。整树换根 ≠ layout 收敛（后者见 `data/consolidate.rs`）
-权威数据根默认：`%ProgramData%\NapCatQQ Desktop`。Windows 生产以 `HKLM\SOFTWARE\NapCatQQ-Desktop\DataRoot` 为准（MSI 写入；启动缺键补写；后续可迁移改指针）；`NCD_DATA_ROOT` 环境变量可覆盖。业务模块禁止硬编码 ProgramData/LocalAppData。
+解析：`NCD_DATA_ROOT` → `HKCU\SOFTWARE\SuperQQ\DataRoot`（用户迁移，无 UAC）→ `HKLM\…\DataRoot`（MSI 机器默认；启动缺键补写；用户权威在 HKCU）→ ProgramData。业务模块禁止硬编码 ProgramData/LocalAppData。整树换根 ≠ layout 收敛（后者见 `data/consolidate.rs`）
+权威数据根默认：`%ProgramData%\SuperQQ`。Windows 生产以 `HKLM\SOFTWARE\SuperQQ\DataRoot` 为准（MSI 写入；启动缺键补写；后续可迁移改指针）；`NCD_DATA_ROOT` 环境变量可覆盖。业务模块禁止硬编码 ProgramData/LocalAppData。
 
-Linux 默认数据根为 `$XDG_DATA_HOME/NapCatQQ Desktop`（未设置时 `~/.local/share/NapCatQQ Desktop`），迁移指针在 XDG 配置目录的 `NapCatQQ Desktop/data-root.json`。组件统一落在数据根的 `components` 下，Linux QQ / NapCat 使用 `ncd-domain::remote_paths` 的注入式相对路径，消费方通过 `DataPaths` 取值。
+Linux 默认数据根为 `$XDG_DATA_HOME/SuperQQ`（未设置时 `~/.local/share/SuperQQ`），迁移指针在 XDG 配置目录的 `SuperQQ/data-root.json`。组件统一落在数据根的 `components` 下，Linux QQ / NapCat 使用 `ncd-domain::remote_paths` 的注入式相对路径，消费方通过 `DataPaths` 取值。
 
 
 ---
@@ -150,7 +150,7 @@ KB：`.claude/kb/desktop-routing.md`, `nc-vs-sl.md`
 | runtime re-export | `crates/ncd-runtime/src/napcat/` |
 | 事件原因类型 | `crates/ncd-domain/src/napcat_events.rs` |
 
-旧对照：`.references/NapCatQQ-Desktop-main/src/core/runtime/`（napcat driver 等）
+旧对照：`.references/SuperQQ-main/src/core/runtime/`（napcat driver 等）
 
 KB：`.claude/kb/napcat-runtime.md`
 
@@ -463,7 +463,7 @@ Host 层命令/流：`ncd-host` 的 `command.rs` `process.rs` `stream_chunk.rs`�
 
 ---
 
-## 旧 Python 对照（`.references/NapCatQQ-Desktop-main`）
+## 旧 Python 对照（`.references/SuperQQ-main`）
 
 | 旧路径（参考树） | 新落点 |
 |------------------|--------|
@@ -474,7 +474,7 @@ Host 层命令/流：`ncd-host` 的 `command.rs` `process.rs` `stream_chunk.rs`�
 | `src/core/remote/*` | `server_manager` + `ncd-host/remote` + remote backends |
 | `src/ui/*` | `src-ui/modules/*`（勿平移 Fluent 结构） |
 
-更细 driver 对照：`.claude/kb/legacy-python-map.md`（路径以本表 `.references/NapCatQQ-Desktop-main` 为准）。
+更细 driver 对照：`.claude/kb/legacy-python-map.md`（路径以本表 `.references/SuperQQ-main` 为准）。
 
 ---
 

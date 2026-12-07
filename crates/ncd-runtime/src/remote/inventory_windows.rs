@@ -355,7 +355,7 @@ mod tests {
     use super::*;
     #[test]
     fn target_paths_reject_relative_and_control_characters() {
-        assert!(absolute(r"C:\ProgramData\NapCatQQ Desktop\remote").is_ok());
+        assert!(absolute(r"C:\ProgramData\SuperQQ\remote").is_ok());
         assert!(absolute("components/QQ").is_err());
         assert!(absolute("C:\\bad\npath").is_err());
     }

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "NapCatQQ Desktop",
+  "productName": "SuperQQ",
   "version": "3.5.11",
-  "identifier": "com.napcatqq.desktop",
+  "identifier": "com.superqq.desktop",
   "build": {
     "beforeDevCommand": "pnpm run build:remote-agent && pnpm run dev",
     "beforeBuildCommand": "pnpm run build:remote-agent --release && pnpm run build",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "NapCatQQ Desktop",
+        "title": "SuperQQ",
         "width": 1280,
         "height": 800,
         "minWidth": 1148,

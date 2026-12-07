@@ -1833,7 +1833,7 @@ mod tests {
     fn windows_selection_checks_each_path_and_preserves_explicit_external_roots() {
         use ncd_host::{HostPath, Os};
         let root =
-            HostPath::from_windows(r"C:\ProgramData\NapCatQQ Desktop\remote\users\new-owner");
+            HostPath::from_windows(r"C:\ProgramData\SuperQQ\remote\users\new-owner");
         let host = ScriptedHost {
             windows_root: Some(root.render_for(Os::Windows)),
             ..Default::default()

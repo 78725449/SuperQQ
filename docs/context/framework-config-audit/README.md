@@ -45,7 +45,7 @@ cargo test -p ncd-appframework export_bindings_ -- --test-threads=2
 
 ## 验证记录
 
-验证在 GitHub Actions 执行，最终结果见 [PR #161 检查记录](https://github.com/NapNeko/NapCatQQ-Desktop/pull/161/checks)。
+验证在 GitHub Actions 执行，最终结果见 [PR #161 检查记录](https://github.com/78725449/SuperQQ/pull/161/checks)。
 
 - 固定上游源码再生成 MaiBot（83 类）与 AstrBot（231 个配置路径、6 组），核对生成结果与 IPC 类型。
 - 执行配置前端回归、TypeScript 检查、生产构建、lint 和格式检查；完整 CI 另运行全部前端、协议探针与外部登录辅助程序测试。

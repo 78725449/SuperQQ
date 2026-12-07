@@ -1,13 +1,13 @@
 //! Windows 产品路径注册表(安装目录 / 数据目录)
 //!
 //! 机器级(MSI / 启动补写,可能需管理员):
-//!   HKLM\SOFTWARE\NapCatQQ-Desktop
-//!     InstallDir  REG_SZ  程序安装根(含 NapCatQQ-Desktop.exe)
+//!   HKLM\SOFTWARE\SuperQQ
+//!     InstallDir  REG_SZ  程序安装根(含 SuperQQ.exe)
 //!     DataRoot    REG_SZ  机器默认数据根(MSI 首次写入;WiX3 无 NeverOverwrite,
 //!                         修复/重装可能写回 ProgramData 默认)
 //!
 //! 用户级(数据目录迁移,无 UAC):
-//!   HKCU\SOFTWARE\NapCatQQ-Desktop
+//!   HKCU\SOFTWARE\SuperQQ
 //!     DataRoot    REG_SZ  用户迁移后的权威数据根
 //!
 //! 解析优先级见 bootstrap::resolve_data_root:
@@ -18,8 +18,8 @@
 
 use std::path::{Path, PathBuf};
 
-/// 与 WiX `Software\NapCatQQ-Desktop` 一致(winreg 用 SOFTWARE 大写亦可)
-pub const PRODUCT_REGISTRY_KEY: &str = r"SOFTWARE\NapCatQQ-Desktop";
+/// 与 WiX `Software\SuperQQ` 一致(winreg 用 SOFTWARE 大写亦可)
+pub const PRODUCT_REGISTRY_KEY: &str = r"SOFTWARE\SuperQQ";
 pub const VALUE_INSTALL_DIR: &str = "InstallDir";
 pub const VALUE_DATA_ROOT: &str = "DataRoot";
 
@@ -125,7 +125,7 @@ pub fn write_user_data_root(path: &Path) -> Result<PathBuf, String> {
 #[cfg(target_os = "linux")]
 fn data_root_pointer_path() -> Result<PathBuf, String> {
     dirs::config_dir()
-        .map(|directory| directory.join("NapCatQQ Desktop/data-root.json"))
+        .map(|directory| directory.join("SuperQQ/data-root.json"))
         .ok_or_else(|| "无法确定用户配置目录".into())
 }
 
@@ -311,17 +311,17 @@ mod tests {
     #[cfg(windows)]
     fn accepts_windows_absolute() {
         assert!(is_usable_absolute_path(Path::new(
-            r"C:\ProgramData\NapCatQQ Desktop"
+            r"C:\ProgramData\SuperQQ"
         )));
         assert!(is_usable_absolute_path(Path::new(
-            r"D:\Migrated\NapCatQQ Desktop"
+            r"D:\Migrated\SuperQQ"
         )));
     }
 
     #[test]
     fn normalize_strips_trailing_slash() {
-        let p = normalize_registered_path(PathBuf::from(r"C:\Program Files\NapCatQQ Desktop\"));
-        assert_eq!(p, PathBuf::from(r"C:\Program Files\NapCatQQ Desktop"));
+        let p = normalize_registered_path(PathBuf::from(r"C:\Program Files\SuperQQ\"));
+        assert_eq!(p, PathBuf::from(r"C:\Program Files\SuperQQ"));
     }
 
     #[test]

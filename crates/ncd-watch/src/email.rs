@@ -15,7 +15,7 @@ pub fn send_watch_email(
     alert: &OfflineAlert,
 ) -> Result<(), String> {
     validate_settings(settings)?;
-    let subject = "NapCatQQ-Desktop 机器人离线通知";
+    let subject = "SuperQQ 机器人离线通知";
     let body = html_body(alert);
     send_smtp(settings, subject, &body)
 }

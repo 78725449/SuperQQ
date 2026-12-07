@@ -11,14 +11,14 @@ pub fn send_offline_email(
     alert: &OfflineAlert,
 ) -> Result<(), String> {
     validate_settings(settings)?;
-    let subject = "NapCatQQ-Desktop 机器人离线通知";
+    let subject = "SuperQQ 机器人离线通知";
     let body = html_body(alert);
     send_smtp(settings, subject, &body)
 }
 
 pub fn send_test_email(settings: &OfflineEmailSettings) -> Result<(), String> {
     validate_settings(settings)?;
-    let subject = "测试 NapCatQQ-Desktop 发件功能";
+    let subject = "测试 SuperQQ 发件功能";
     let body = format!(
         "<html><body><p>这是一封测试邮件。</p><p>时间: {}</p></body></html>",
         chrono::Local::now().format("%Y/%m/%d %H:%M:%S")
@@ -51,7 +51,7 @@ fn html_body(alert: &OfflineAlert) -> String {
 <p>Bot: {name}</p>
 <p>状态: {event}</p>
 <p>时间: {at}</p>
-<p>本邮件由 NapCatQQ Desktop 自动发送。</p>
+<p>本邮件由 SuperQQ 自动发送。</p>
 </body></html>"#,
         name = name,
         event = alert.event_label(),

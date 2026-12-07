@@ -644,6 +644,6 @@
     "generator": "Pinned upstream source regeneration completed; 83 generated type export tests passed.",
     "frontend": "Configuration regression tests, TypeScript checking and production frontend build executed.",
     "releaseGate": "Full Windows core/Tauri tests and generated IPC consistency are required before merge and publication.",
-    "evidence": "https://github.com/NapNeko/NapCatQQ-Desktop/pull/161/checks"
+    "evidence": "https://github.com/78725449/SuperQQ/pull/161/checks"
   }
 }

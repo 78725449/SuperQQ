@@ -38,16 +38,13 @@ impl LocalPathProbe {
 
         // 3. User standard data directories
         if let Some(local) = dirs::data_local_dir() {
-            allowed_roots.push(local.join("NapCatQQ-Desktop"));
-            allowed_roots.push(local.join("NapCatQQ Desktop"));
+            allowed_roots.push(local.join("SuperQQ"));
         }
         if let Some(config) = dirs::config_dir() {
-            allowed_roots.push(config.join("NapCatQQ-Desktop"));
-            allowed_roots.push(config.join("NapCatQQ Desktop"));
+            allowed_roots.push(config.join("SuperQQ"));
         }
         if let Some(home) = dirs::home_dir() {
-            allowed_roots.push(home.join(".config").join("NapCatQQ-Desktop"));
-            allowed_roots.push(home.join(".config").join("NapCatQQ Desktop"));
+            allowed_roots.push(home.join(".config").join("SuperQQ"));
         }
 
         // 4. Windows ProgramData
@@ -55,8 +52,7 @@ impl LocalPathProbe {
         {
             if let Ok(pd) = env::var("ProgramData") {
                 let pd_path = PathBuf::from(pd);
-                allowed_roots.push(pd_path.join("NapCatQQ-Desktop"));
-                allowed_roots.push(pd_path.join("NapCatQQ Desktop"));
+                allowed_roots.push(pd_path.join("SuperQQ"));
             }
         }
 
@@ -109,21 +105,17 @@ fn probe_candidates(
     let mut candidates = Vec::new();
 
     if let Some(pd) = program_data {
-        candidates.push(pd.join("NapCatQQ Desktop"));
-        candidates.push(pd.join("NapCatQQ-Desktop"));
+        candidates.push(pd.join("SuperQQ"));
     }
 
     if let Some(local) = local_data {
-        candidates.push(local.join("NapCatQQ-Desktop"));
-        candidates.push(local.join("NapCatQQ Desktop"));
+        candidates.push(local.join("SuperQQ"));
     }
     if let Some(config) = config_dir {
-        candidates.push(config.join("NapCatQQ-Desktop"));
-        candidates.push(config.join("NapCatQQ Desktop"));
+        candidates.push(config.join("SuperQQ"));
     }
     if let Some(home) = home_dir {
-        candidates.push(home.join(".config").join("NapCatQQ-Desktop"));
-        candidates.push(home.join(".config").join("NapCatQQ Desktop"));
+        candidates.push(home.join(".config").join("SuperQQ"));
     }
 
     // 安装目录(exe 旁)旧版 install-relative 的 runtime/config 走这里被发现,
@@ -262,8 +254,7 @@ mod tests {
             None,
         );
 
-        assert_eq!(candidates[0], program_data.join("NapCatQQ Desktop"));
-        assert_eq!(candidates[1], program_data.join("NapCatQQ-Desktop"));
+        assert_eq!(candidates[0], program_data.join("SuperQQ"));
         assert_eq!(candidates.last().unwrap(), &cwd.join("runtime"));
     }
 
@@ -271,7 +262,7 @@ mod tests {
     fn filtered_probe_preserves_programdata_before_cwd_source() {
         let temp = tempdir().unwrap();
         let program_data = temp.path().join("ProgramData");
-        let legacy = program_data.join("NapCatQQ-Desktop");
+        let legacy = program_data.join("SuperQQ");
         let cwd_runtime = temp.path().join("cwd/runtime");
         fs::create_dir_all(legacy.join("runtime/config")).unwrap();
         fs::create_dir_all(cwd_runtime.join("config")).unwrap();
@@ -296,7 +287,7 @@ mod tests {
         // 旧用户场景:app 装在 install_dir,旧数据在 install_dir/runtime/config,
         // 但启动时 cwd 是别处(快捷方式)install_dir 候选必须让旧 runtime 被发现
         let temp = tempdir().unwrap();
-        let install_dir = temp.path().join("Program Files/NapCatQQ Desktop");
+        let install_dir = temp.path().join("Program Files/SuperQQ");
         let cwd = temp.path().join("somewhere/else");
         let legacy_config = install_dir.join("runtime/config");
         fs::create_dir_all(&legacy_config).unwrap();

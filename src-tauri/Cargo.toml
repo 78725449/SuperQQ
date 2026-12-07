@@ -97,7 +97,7 @@ ncd-test-support = { path = "../crates/ncd-test-support" }
 path = "src/lib.rs"
 
 [[bin]]
-name = "NapCatQQ-Desktop"
+name = "SuperQQ"
 path = "src/main.rs"
 
 [lints]

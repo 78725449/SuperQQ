@@ -1,4 +1,4 @@
-//! ncd-deploy:NapCatQQ-Desktop 的部署编排层
+//! ncd-deploy:SuperQQ 的部署编排层
 //!
 //! 双轨架构:
 //!

@@ -150,7 +150,7 @@ pub async fn open_debug_window(app: AppHandle) -> Result<(), String> {
         .cloned()
         .ok_or_else(|| "tauri.conf.json 未配置 app.windows".to_string())?;
     conf.label = DEBUG_WINDOW_LABEL.to_string();
-    conf.title = "调试台 - NapCatQQ Desktop".to_string();
+    conf.title = "调试台 - SuperQQ".to_string();
     let window = WebviewWindowBuilder::from_config(&app, &conf)
         .map_err(|e| e.to_string())?
         .build()

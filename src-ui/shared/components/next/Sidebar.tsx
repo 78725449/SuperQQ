@@ -150,7 +150,7 @@ export const Sidebar = memo(function Sidebar({
                     >
                         <img
                             src={logoSidebarCollapsed}
-                            alt="NapCatQQ-Desktop logo"
+                            alt="SuperQQ logo"
                             width={28}
                             height={28}
                             className={LOGO_IMG_CLASS}
@@ -171,7 +171,7 @@ export const Sidebar = memo(function Sidebar({
                     >
                         <img
                             src={logoSidebarCollapsed}
-                            alt="NapCatQQ-Desktop logo"
+                            alt="SuperQQ logo"
                             width={28}
                             height={28}
                             className={cn(
@@ -197,14 +197,14 @@ export const Sidebar = memo(function Sidebar({
                         >
                             <img
                                 src={logoSidebar}
-                                alt="NapCatQQ-Desktop logo"
+                                alt="SuperQQ logo"
                                 width={24}
                                 height={24}
                                 className={cn('h-6 w-6 shrink-0', LOGO_IMG_CLASS)}
                                 draggable={false}
                             />
                             <span className="truncate whitespace-nowrap font-display text-[13.5px] font-semibold leading-none tracking-tight text-text select-none">
-                                NapCatQQ-Desktop
+                                SuperQQ
                             </span>
                         </div>
                         <button

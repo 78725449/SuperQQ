@@ -115,7 +115,7 @@ jobs:
         run: |
           if (Test-Path 'target') {
             $forbidden = @(Get-ChildItem -LiteralPath 'target' -Recurse -Force |
-              Where-Object { $_.Name -match '^(?:lib)?ncd[-_]|^(?:lib)?NapCatQQ[-_]Desktop|^proxy_constants\.rs$|^(?:bundle|wix)$' })
+              Where-Object { $_.Name -match '^(?:lib)?ncd[-_]|^(?:lib)?SuperQQ[-_]|^proxy_constants\.rs$|^(?:bundle|wix)$' })
             if ($forbidden.Count -gt 0) {
               throw "Dependency cache contains workspace or packaging artifacts: $($forbidden[0].FullName)"
             }
@@ -198,8 +198,8 @@ jobs:
         run: pnpm run tauri:build:msi
 
       # Tauri WiX 中间产物名：`{product}_{ver}_{arch}_{lang}.msi`
-      # 例如 `NapCatQQ Desktop_3.1.1_x64_zh-CN.msi`（language=zh-CN 时）。
-      # 对外/自更新仍固定：`NapCatQQ-Desktop-{ver}-x64.msi` + 别名 `NapCatQQ-Desktop-x64.msi`
+      # 例如 `SuperQQ_3.1.1_x64_zh-CN.msi`（language=zh-CN 时）。
+      # 对外/自更新仍固定：`SuperQQ-{ver}-x64.msi` + 别名 `SuperQQ-x64.msi`
       # （desktop_update / release-notes 认这两个名字，不要把 zh-CN 写进 Release 资产名）。
       - name: Collect MSI output
         id: collect_msi
@@ -246,11 +246,11 @@ jobs:
 
           $outDir = "release-assets"
           New-Item -ItemType Directory -Path $outDir -Force | Out-Null
-          $expectedName = "NapCatQQ-Desktop-${versionPlain}-x64.msi"
+          $expectedName = "SuperQQ-${versionPlain}-x64.msi"
           $expectedPath = Join-Path $outDir $expectedName
           Copy-Item -LiteralPath $primary.FullName -Destination $expectedPath -Force
 
-          $latestAlias = Join-Path $outDir "NapCatQQ-Desktop-x64.msi"
+          $latestAlias = Join-Path $outDir "SuperQQ-x64.msi"
           Copy-Item -LiteralPath $primary.FullName -Destination $latestAlias -Force
 
           # 自更新走 GitHub Release MSI，不收集 latest.json / .sig
@@ -295,7 +295,7 @@ jobs:
       - name: Remove workspace artifacts before caching
         shell: pwsh
         run: |
-          $pattern = '^(?:lib)?ncd[-_]|^(?:lib)?NapCatQQ[-_]Desktop|^proxy_constants\.rs$|^(?:bundle|wix)$'
+          $pattern = '^(?:lib)?ncd[-_]|^(?:lib)?SuperQQ[-_]|^proxy_constants\.rs$|^(?:bundle|wix)$'
           $artifacts = @(Get-ChildItem -LiteralPath 'target' -Recurse -Force |
             Where-Object { $_.Name -match $pattern } |
             Sort-Object { $_.FullName.Length } -Descending)

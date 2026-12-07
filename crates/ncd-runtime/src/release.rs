@@ -38,14 +38,14 @@ const CACHE_DIR_NAME: &str = "cache";
 /// (DNS + TLS + 收完整 JSON)legacy Python 各调用点为 5/10/15/20s,取中位偏上
 const HTTP_TIMEOUT_SECS: u64 = 15;
 
-const NAPCAT_RELEASES_URL: &str = "https://api.github.com/repos/NapNeko/NapCatQQ/releases/latest";
+const NAPCAT_RELEASES_URL: &str = "https://api.github.com/repos/78725449/NapCatQQ/releases/latest";
 // SnowLuma 上游 owner/repo(用户确认)仓库尚未正式 release 时返回 404 走 None
 // 回落,不影响整体 snapshot 返回
 const SNOWLUMA_RELEASES_URL: &str =
-    "https://api.github.com/repos/TomyJan/SnowLuma/releases/latest";
+    "https://api.github.com/repos/78725449/SnowLuma/releases/latest";
 /// 同仓 Desktop + watch 共用;list 后按 tag 前缀分流,避免 watch-v* 污染 latest
 const DESKTOP_RELEASES_LIST_URL: &str =
-    "https://api.github.com/repos/NapNeko/NapCatQQ-Desktop/releases?per_page=30";
+    "https://api.github.com/repos/78725449/SuperQQ/releases?per_page=30";
 
 /// 拉取一次远端 releases 快照
 ///

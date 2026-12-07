@@ -54,7 +54,7 @@ export function releaseNotesLabel(id: ComponentId | null): string {
         case 'snowluma':
             return 'SnowLuma';
         case 'desktop_self':
-            return 'NapCatQQ Desktop';
+            return 'SuperQQ';
         case 'ncd_watch':
             return 'ncd-watch';
         default:

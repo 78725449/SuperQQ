@@ -240,7 +240,7 @@ export const chatFrames = {
         call(id, session, 'session.open', {
             user_id: userId,
             user_name: userName,
-            client: { type: 'launcher', name: 'NapCatQQ Desktop', version },
+            client: { type: 'launcher', name: 'SuperQQ', version },
             restore,
         }),
     send: (

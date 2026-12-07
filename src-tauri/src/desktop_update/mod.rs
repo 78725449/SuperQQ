@@ -2,7 +2,7 @@
 //!
 //! 不走 tauri-plugin-updater 签名包；下载 MSI 后用 msiexec 安装
 //!（`/passive` 进度条 + `/norestart` 不重启系统），资产名与 build-msi.yml
-//! 一致：`NapCatQQ-Desktop-{ver}-x64.msi` / 别名 `NapCatQQ-Desktop-x64.msi`。
+//! 一致：`SuperQQ-{ver}-x64.msi` / 别名 `SuperQQ-x64.msi`。
 //! Linux 检查更新返回发布页，由用户安装 deb 或替换 AppImage。
 //!
 //! 装完自启：在退出前 spawn 独立 helper，等本进程退出后再启动新 exe
@@ -34,16 +34,16 @@ use tracing::info;
 pub use ncd_update::{DesktopUpdateNoticeKind, DesktopUpdateStartupNotice};
 
 /// 与 CI collect 步骤 / legacy UpdateManager 一致的 MSI 命名。
-pub const MSI_VERSIONED_NAME_FMT: &str = "NapCatQQ-Desktop-{version}-x64.msi";
-pub const MSI_ALIAS_NAME: &str = "NapCatQQ-Desktop-x64.msi";
+pub const MSI_VERSIONED_NAME_FMT: &str = "SuperQQ-{version}-x64.msi";
+pub const MSI_ALIAS_NAME: &str = "SuperQQ-x64.msi";
 /// 安装树主程序（与 autostart / WiX 一致）
-pub const MAIN_EXE_NAME: &str = "NapCatQQ-Desktop.exe";
+pub const MAIN_EXE_NAME: &str = "SuperQQ.exe";
 #[cfg(windows)]
 const MINIMUM_MSI_SIZE_BYTES: u64 = 1024 * 1024;
 /// 仅允许本仓库 GitHub Releases 下载路径，防止 IPC 篡改 download_url。
 const TRUSTED_RELEASE_HOST: &str = "github.com";
-const TRUSTED_RELEASE_OWNER: &str = "NapNeko";
-const TRUSTED_RELEASE_REPO: &str = "NapCatQQ-Desktop";
+const TRUSTED_RELEASE_OWNER: &str = "78725449";
+const TRUSTED_RELEASE_REPO: &str = "SuperQQ";
 
 /// 去掉 v/V 前缀，便于版本字符串比较。
 pub fn normalize_version_label(raw: &str) -> String {
@@ -90,7 +90,7 @@ pub fn is_trusted_desktop_msi_url(url: &str) -> bool {
         Some(s) => s.filter(|p| !p.is_empty()).collect(),
         None => return false,
     };
-    // /NapNeko/NapCatQQ-Desktop/releases/download/<tag>/<file.msi>
+    // /78725449/SuperQQ/releases/download/<tag>/<file.msi>
     match segments.as_slice() {
         [owner, repo, "releases", "download", tag, file]
             if *owner == TRUSTED_RELEASE_OWNER
@@ -106,7 +106,7 @@ pub fn is_trusted_desktop_msi_url(url: &str) -> bool {
 
 fn is_desktop_msi_asset_name(name: &str) -> bool {
     let name = name.trim();
-    if !name.ends_with(".msi") || !name.contains("NapCatQQ-Desktop") {
+    if !name.ends_with(".msi") || !name.contains("SuperQQ") {
         return false;
     }
     // versioned / alias 都以 x64.msi 结尾；拒绝奇怪拼接
@@ -982,7 +982,7 @@ mod tests {
             tag: format!("v{version}"),
             published_at: 1_700_000_000,
             html_url: format!(
-                "https://github.com/NapNeko/NapCatQQ-Desktop/releases/tag/v{version}"
+                "https://github.com/78725449/SuperQQ/releases/tag/v{version}"
             ),
             release_notes: "notes".into(),
             assets: assets
@@ -1000,28 +1000,28 @@ mod tests {
         let info = sample_info(
             "3.0.1",
             vec![
-                ("NapCatQQ-Desktop-3.0.1-x64.msi", "abc"),
-                ("NapCatQQ-Desktop-x64.msi", "def"),
+                ("SuperQQ-3.0.1-x64.msi", "abc"),
+                ("SuperQQ-x64.msi", "def"),
             ],
         );
         let (url, name, sha) = pick_desktop_msi(&info).unwrap();
-        assert_eq!(name, "NapCatQQ-Desktop-3.0.1-x64.msi");
-        assert!(url.ends_with("/v3.0.1/NapCatQQ-Desktop-3.0.1-x64.msi"));
+        assert_eq!(name, "SuperQQ-3.0.1-x64.msi");
+        assert!(url.ends_with("/v3.0.1/SuperQQ-3.0.1-x64.msi"));
         assert_eq!(sha.as_deref(), Some("abc"));
     }
 
     #[test]
     fn pick_falls_back_to_alias() {
-        let info = sample_info("3.0.1", vec![("NapCatQQ-Desktop-x64.msi", "deadbeef")]);
+        let info = sample_info("3.0.1", vec![("SuperQQ-x64.msi", "deadbeef")]);
         let (url, name, sha) = pick_desktop_msi(&info).unwrap();
         assert_eq!(name, MSI_ALIAS_NAME);
-        assert!(url.contains("NapCatQQ-Desktop-x64.msi"));
+        assert!(url.contains("SuperQQ-x64.msi"));
         assert_eq!(sha.as_deref(), Some("deadbeef"));
     }
 
     #[test]
     fn release_to_available_update_parses_semver() {
-        let info = sample_info("3.1.0", vec![("NapCatQQ-Desktop-3.1.0-x64.msi", "")]);
+        let info = sample_info("3.1.0", vec![("SuperQQ-3.1.0-x64.msi", "")]);
         let u = release_info_to_available_update(&info).unwrap();
         assert_eq!(u.version, Version::new(3, 1, 0));
         assert!(u.download_url.contains("3.1.0"));
@@ -1030,7 +1030,7 @@ mod tests {
         #[cfg(not(windows))]
         assert_eq!(
             u.download_url,
-            "https://github.com/NapNeko/NapCatQQ-Desktop/releases/tag/v3.1.0"
+            "https://github.com/78725449/SuperQQ/releases/tag/v3.1.0"
         );
         assert!(u.signature.is_empty());
         assert!(u.content_sha256.is_empty());
@@ -1042,7 +1042,7 @@ mod tests {
         let info = sample_info(
             "3.1.0",
             vec![(
-                "NapCatQQ-Desktop-3.1.0-x64.msi",
+                "SuperQQ-3.1.0-x64.msi",
                 "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
             )],
         );
@@ -1058,34 +1058,34 @@ mod tests {
     fn pick_uses_versioned_name_when_assets_empty() {
         let info = sample_info("3.0.2", vec![]);
         let (url, name, sha) = pick_desktop_msi(&info).unwrap();
-        assert_eq!(name, "NapCatQQ-Desktop-3.0.2-x64.msi");
-        assert!(url.ends_with("/v3.0.2/NapCatQQ-Desktop-3.0.2-x64.msi"));
+        assert_eq!(name, "SuperQQ-3.0.2-x64.msi");
+        assert!(url.ends_with("/v3.0.2/SuperQQ-3.0.2-x64.msi"));
         assert!(sha.is_none());
     }
 
     #[test]
     fn trusted_url_accepts_github_release_msi() {
         assert!(is_trusted_desktop_msi_url(
-            "https://github.com/NapNeko/NapCatQQ-Desktop/releases/download/v3.0.1/NapCatQQ-Desktop-3.0.1-x64.msi"
+            "https://github.com/78725449/SuperQQ/releases/download/v3.0.1/SuperQQ-3.0.1-x64.msi"
         ));
         assert!(is_trusted_desktop_msi_url(
-            "https://github.com/NapNeko/NapCatQQ-Desktop/releases/download/v3.0.1/NapCatQQ-Desktop-x64.msi"
+            "https://github.com/78725449/SuperQQ/releases/download/v3.0.1/SuperQQ-x64.msi"
         ));
     }
 
     #[test]
     fn trusted_url_rejects_foreign_host_or_path() {
         assert!(!is_trusted_desktop_msi_url(
-            "https://evil.example/NapNeko/NapCatQQ-Desktop/releases/download/v1/x.msi"
+            "https://evil.example/78725449/SuperQQ/releases/download/v1/x.msi"
         ));
         assert!(!is_trusted_desktop_msi_url(
-            "http://github.com/NapNeko/NapCatQQ-Desktop/releases/download/v1/NapCatQQ-Desktop-x64.msi"
+            "http://github.com/78725449/SuperQQ/releases/download/v1/SuperQQ-x64.msi"
         ));
         assert!(!is_trusted_desktop_msi_url(
-            "https://github.com/other/NapCatQQ-Desktop/releases/download/v1/NapCatQQ-Desktop-x64.msi"
+            "https://github.com/other/SuperQQ/releases/download/v1/SuperQQ-x64.msi"
         ));
         assert!(!is_trusted_desktop_msi_url(
-            "https://github.com/NapNeko/NapCatQQ-Desktop/releases/download/v1/readme.txt"
+            "https://github.com/78725449/SuperQQ/releases/download/v1/readme.txt"
         ));
     }
 
@@ -1098,7 +1098,7 @@ mod tests {
     #[test]
     fn msiexec_args_use_passive_and_norestart() {
         let args = build_msiexec_install_args(
-            Path::new(r"C:\tmp\NapCatQQ-Desktop-x64.msi"),
+            Path::new(r"C:\tmp\SuperQQ-x64.msi"),
             Path::new(r"C:\tmp\msi.log"),
         );
         assert!(
@@ -1107,7 +1107,7 @@ mod tests {
         );
         assert!(args.contains("/norestart"));
         assert!(!args.contains("/quiet"), "quiet hides all UI; issue #126");
-        assert!(args.contains(r"C:\tmp\NapCatQQ-Desktop-x64.msi"));
+        assert!(args.contains(r"C:\tmp\SuperQQ-x64.msi"));
         assert!(args.contains(r"C:\tmp\msi.log"));
     }
 
@@ -1123,7 +1123,7 @@ mod tests {
     fn relaunch_helper_script_waits_pid_version_and_starts_exe() {
         let script = build_relaunch_helper_script(
             4242,
-            Path::new(r"C:\Program Files\NapCatQQ Desktop\NapCatQQ-Desktop.exe"),
+            Path::new(r"C:\Program Files\SuperQQ\SuperQQ.exe"),
             "3.1.6",
         );
         assert!(script.contains("$pidToWait = 4242"));
@@ -1132,7 +1132,7 @@ mod tests {
         assert!(script.contains("GetVersionInfo"));
         assert!(script.contains("Version-Matches"));
         assert!(script.contains("Start-Process -FilePath $exe -ErrorAction Stop"));
-        assert!(script.contains("NapCatQQ-Desktop.exe"));
+        assert!(script.contains("SuperQQ.exe"));
         // PowerShell 单引号转义
         let script_q = build_relaunch_helper_script(1, Path::new(r"C:\a'b\app.exe"), "1.0.0");
         assert!(script_q.contains(r"C:\a''b\app.exe"));

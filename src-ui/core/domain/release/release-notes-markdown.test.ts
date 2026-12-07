@@ -62,7 +62,7 @@ describe('parseMarkdownBlocks', () => {
     it('parses NCD-style notes without comment noise', () => {
         const blocks = parseMarkdownBlocks(
             [
-                '# NapCatQQ Desktop 更新日志（v2.2.8）',
+                '# SuperQQ 更新日志（v2.2.8）',
                 '',
                 '## Tips',
                 '- v2.0 起为破坏性更新',
@@ -79,7 +79,7 @@ describe('parseMarkdownBlocks', () => {
 
         expect(blocks.some((b) => b.kind === 'paragraph' && b.text.includes('BEGIN'))).toBe(false);
         expect(blocks.filter((b) => b.kind === 'heading').map((b) => b.text)).toEqual([
-            'NapCatQQ Desktop 更新日志（v2.2.8）',
+            'SuperQQ 更新日志（v2.2.8）',
             'Tips',
             '🐛 修复功能',
             '⚠️ 重要提醒',

@@ -13,7 +13,7 @@ export const dataRootMigrateService = {
     preview: async (targetRoot: string): Promise<DataRootMigratePreview> => {
         if (!isTauri) {
             return {
-                source_root: 'C:\\ProgramData\\NapCatQQ Desktop',
+                source_root: 'C:\\ProgramData\\SuperQQ',
                 target_root: targetRoot,
                 bytes_estimate: BigInt(12 * 1024 * 1024),
                 local_active_bots: 0,
@@ -45,7 +45,7 @@ export const dataRootMigrateService = {
     start: async (targetRoot: string): Promise<DataRootMigrateResult> => {
         if (!isTauri) {
             return {
-                old_root: 'C:\\ProgramData\\NapCatQQ Desktop',
+                old_root: 'C:\\ProgramData\\SuperQQ',
                 new_root: targetRoot,
                 retired_marker_path: null,
                 restart_required: true,

@@ -112,7 +112,7 @@ impl ProxySigner {
         headers.insert("X-Signature", sig);
         headers.insert(
             "User-Agent",
-            concat!("NapCatQQ-Desktop/", env!("CARGO_PKG_VERSION")).to_string(),
+            concat!("SuperQQ/", env!("CARGO_PKG_VERSION")).to_string(),
         );
         headers
     }

@@ -7,7 +7,7 @@
 //
 // 纯函数 + 类型化输入输出，零 React / 零 IPC。
 //
-// legacy 对照：`.references/NapCatQQ-Desktop-main/src/core/home/notice_service.py`
+// legacy 对照：`.references/SuperQQ-main/src/core/home/notice_service.py`
 // HomeNoticeService 把通知分 reminder / runtime / update 三 section，
 // 这里合成单一 list，section 由 UI 层决定怎么分组展示。
 
@@ -122,7 +122,7 @@ function collectMigrationNotices(snap: BootstrapSnapshot | null | undefined): No
 const PROJECT_LABEL: Record<UpdatableProject, string> = {
     napcat: 'NapCat',
     snowluma: 'SnowLuma',
-    desktop: 'NapCatQQ Desktop',
+    desktop: 'SuperQQ',
 };
 
 function collectUpdateNotices(

@@ -29,7 +29,7 @@ describe('resolveLayoutConsolidateAlert', () => {
         const alert = resolveLayoutConsolidateAlert(
             snap({
                 performed: true,
-                backup_path: 'D:\\Desktop\\NapCatQQ-Desktop-backup-2x-1.zip',
+                backup_path: 'D:\\Desktop\\SuperQQ-backup-2x-1.zip',
                 moved_count: 3,
             }),
         );

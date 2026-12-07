@@ -81,7 +81,7 @@ mod tests {
             version: "4.18.1".to_string(),
             tag: "v4.18.1".to_string(),
             published_at: 1_700_000_000,
-            html_url: "https://github.com/NapNeko/NapCatQQ/releases/tag/v4.18.1".to_string(),
+            html_url: "https://github.com/78725449/NapCatQQ/releases/tag/v4.18.1".to_string(),
             release_notes: "fix: foo\nfeat: bar".to_string(),
             assets: vec![ReleaseAsset {
                 name: "NapCat.Shell.zip".to_string(),

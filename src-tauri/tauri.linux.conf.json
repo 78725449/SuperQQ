@@ -5,7 +5,7 @@
         "windows": [
             {
                 "label": "main",
-                "title": "NapCatQQ Desktop",
+                "title": "SuperQQ",
                 "width": 1280,
                 "height": 800,
                 "minWidth": 1148,
@@ -28,7 +28,7 @@
             "deb": {
                 "desktopTemplate": "linux/main.desktop.hbs",
                 "files": {
-                    "/usr/share/applications/com.napcatqq.desktop.desktop": "linux/com.napcatqq.desktop.desktop"
+                    "/usr/share/applications/com.superqq.desktop.desktop": "linux/com.superqq.desktop.desktop"
                 }
             }
         }

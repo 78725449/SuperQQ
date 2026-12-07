@@ -1,6 +1,6 @@
-# 参与 NapCatQQ Desktop 开发
+# 参与 SuperQQ 开发
 
-欢迎修复问题、改进体验和补充文档。开始前先读 [代码地图](docs/context/codemap.md)，找到对应功能的入口；较大的行为变更建议先在 [Issue](https://github.com/NapNeko/NapCatQQ-Desktop/issues) 里说明使用场景和预期。
+欢迎修复问题、改进体验和补充文档。开始前先读 [代码地图](docs/context/codemap.md)，找到对应功能的入口；较大的行为变更建议先在 [Issue](https://github.com/78725449/SuperQQ/issues) 里说明使用场景和预期。
 
 ## Windows 开发环境
 
@@ -16,15 +16,15 @@
 Build Tools、WebView2 和 Rust 的安装步骤见 [Tauri 官方 Windows 环境说明](https://v2.tauri.app/start/prerequisites/#windows)。正式 MSI 构建与 Windows 专属行为请在 Windows 上验证。
 
 ```powershell
-git clone https://github.com/NapNeko/NapCatQQ-Desktop.git
-cd NapCatQQ-Desktop
+git clone https://github.com/78725449/SuperQQ.git
+cd SuperQQ
 pnpm.cmd install --frozen-lockfile
 pnpm.cmd run tauri:dev
 ```
 
 Windows 下使用 `pnpm.cmd` 可避免 PowerShell 脚本执行策略影响。启动开发应用前，留意本机已配置的 Bot、自动启动和通知设置。
 
-Windows 的 `tauri:dev` 自动使用 `%LOCALAPPDATA%\NapCatQQ Desktop\cargo-targets\<工作区标识>`，避免可执行产物继承沙盒工作区的低完整性标签。每个工作区独立缓存，已有 `CARGO_TARGET_DIR` 时沿用它；实际路径会显示在启动日志中。首次切换目录需要重建。直接执行 Cargo 命令时可使用日志中的同一产物目录。
+Windows 的 `tauri:dev` 自动使用 `%LOCALAPPDATA%\SuperQQ\cargo-targets\<工作区标识>`，避免可执行产物继承沙盒工作区的低完整性标签。每个工作区独立缓存，已有 `CARGO_TARGET_DIR` 时沿用它；实际路径会显示在启动日志中。首次切换目录需要重建。直接执行 Cargo 命令时可使用日志中的同一产物目录。
 
 ## Linux 开发环境
 

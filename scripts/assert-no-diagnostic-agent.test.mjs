@@ -28,7 +28,7 @@ function sourceFixture(t) {
 function distFixture(t) {
     const root = fixture(t);
     put(root, 'dist/index.html', '<script src="./assets/main.js"></script>');
-    put(root, 'dist/assets/main.js', 'console.log("NapCatQQ Desktop");');
+    put(root, 'dist/assets/main.js', 'console.log("SuperQQ");');
     return root;
 }
 

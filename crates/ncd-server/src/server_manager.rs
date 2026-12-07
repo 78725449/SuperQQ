@@ -184,7 +184,7 @@ fn default_port() -> u16 {
 
 // 凭据存储
 
-const KEYRING_SERVICE: &str = "napcatqq-desktop";
+const KEYRING_SERVICE: &str = "superqq";
 const LEGACY_SSH_KEYRING_SERVICE: &str = "napcat-desktop:ssh";
 
 /// 系统凭据库操作测试时可 mock
@@ -405,7 +405,7 @@ fn legacy_server_profile_paths(data_root: &Path) -> Vec<PathBuf> {
             .join("servers.json"),
     ];
     if let Some(parent) = data_root.parent() {
-        let legacy_root = parent.join("NapCatQQ-Desktop");
+        let legacy_root = parent.join("SuperQQ");
         if legacy_root != data_root {
             paths.push(legacy_root.join("config").join("servers.json"));
             paths.push(
@@ -714,7 +714,7 @@ impl ServerManager {
             })?;
 
         // 2. 本地生成密钥对
-        let comment = format!("napcatqq-desktop@{}", profile.id);
+        let comment = format!("superqq@{}", profile.id);
         let pair = crate::ssh_keygen::generate_ed25519(&comment).map_err(|e| e.to_string())?;
 
         // 3. 公钥追加进远端 authorized_keys公钥从 stdin 传入,避免把 key 文本拼进 shell

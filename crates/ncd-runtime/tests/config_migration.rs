@@ -396,8 +396,8 @@ fn failed_migration_report_does_not_mark_current_and_skip_next_run() {
 fn primary_empty_target_migrates_from_legacy_source() {
     let workspace = TempWorkspace::new().unwrap();
     let program_data = workspace.path().join("ProgramData");
-    let primary = program_data.join("NapCatQQ Desktop");
-    let legacy = program_data.join("NapCatQQ-Desktop");
+    let primary = program_data.join("SuperQQ");
+    let legacy = program_data.join("SuperQQ");
     std::fs::create_dir_all(&primary).unwrap();
     write_legacy_bot_config(&legacy, "10004", "Legacy Source");
 

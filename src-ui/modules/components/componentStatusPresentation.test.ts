@@ -30,7 +30,7 @@ describe('hostComponentStatusBadge', () => {
             {
                 state: 'unusable',
                 unusable: {
-                    source: '/c/ProgramData/NapCatQQ Desktop/components/NodeJs/node.exe',
+                    source: '/c/ProgramData/SuperQQ/components/NodeJs/node.exe',
                     version: null,
                     reason: 'node.exe 存在但无法执行：exit=Some(-1073741515): ',
                 },
@@ -57,7 +57,7 @@ describe('Node.js component actions', () => {
                 state: 'installed',
                 detected: {
                     version: '24.18.0',
-                    source: 'C:/ProgramData/NapCatQQ Desktop/NodeJs/node.exe',
+                    source: 'C:/ProgramData/SuperQQ/NodeJs/node.exe',
                 },
             }),
         ).toBe(true);

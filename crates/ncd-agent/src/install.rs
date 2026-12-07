@@ -199,7 +199,7 @@ pub fn install(root: &Path, requested_owner: Option<&str>) -> Result<(), String>
             CreateServiceW(
                 manager.0,
                 name.as_ptr(),
-                native::wide("NapCatQQ Desktop Remote Agent").as_ptr(),
+                native::wide("SuperQQ Remote Agent").as_ptr(),
                 SERVICE_ALL_ACCESS,
                 SERVICE_WIN32_OWN_PROCESS,
                 SERVICE_AUTO_START,

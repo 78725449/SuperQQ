@@ -1,6 +1,6 @@
 <!-- 策展正文：安装、资源与反馈渠道由 scripts/release-notes.mjs 拼装。 -->
 
-这版减少远端监控对 NapCat WebUI 的重复登录，配合 Desktop 3.4.2 处理 WebUI 鉴权失败和登录限流问题（[#154](https://github.com/NapNeko/NapCatQQ-Desktop/issues/154)）。
+这版减少远端监控对 NapCat WebUI 的重复登录，配合 Desktop 3.4.2 处理 WebUI 鉴权失败和登录限流问题（[#154](https://github.com/78725449/SuperQQ/issues/154)）。
 
 ### 更新内容
 

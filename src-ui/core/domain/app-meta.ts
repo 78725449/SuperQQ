@@ -7,13 +7,13 @@ export const APP_VERSION_LABEL = 'v3.5.11';
 export const APP_VERSION = '3.5.11';
 
 /** 产品显示名（侧栏 / 关于 / 启动层一致）。 */
-export const APP_PRODUCT_NAME = 'NapCatQQ Desktop';
+export const APP_PRODUCT_NAME = 'SuperQQ';
 
 /** 开源许可证 SPDX 标识。 */
 export const APP_LICENSE_SPDX = 'GPL-3.0';
 
 /** 上游 GitHub 仓库（owner/repo）。 */
-export const APP_GITHUB_REPO = 'NapNeko/NapCatQQ-Desktop';
+export const APP_GITHUB_REPO = '78725449/SuperQQ';
 
 /** 仓库主页。 */
 export const APP_GITHUB_URL = `https://github.com/${APP_GITHUB_REPO}`;

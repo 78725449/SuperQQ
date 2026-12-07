@@ -428,7 +428,7 @@ impl Rule {
                 .and_then(|s| s.strip_suffix(".exe"))
                 .is_some_and(valid_version),
             Self::VcRedist => base == "VC_redist.x64.exe",
-            Self::Update => base == "NapCatQQ-Desktop-x64.msi",
+            Self::Update => base == "SuperQQ-x64.msi",
             Self::Managed => true,
             Self::Legacy => legacy_pid(name).is_some(),
         }

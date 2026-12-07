@@ -111,7 +111,7 @@ pnpm run release -- 3.1.2 --yes --push
 
 - 正文顺序：开头的本版重点 → 📦 下载（直链）→ 分类条目 → 折叠的全部提交 → 💬 遇到问题 → 完整变更。
 - 若未提交：按提交前缀自动归类（滤掉 chore/ci/test/docs，以及 domain/traits/tauri/host/runtime 这类后端半边的 feat），Actions 里给 warning。
-- 渲染时去掉策展开头的 `**NapCatQQ Desktop x.y.z**`（和 Release 标题重复），并去掉 `### 更新内容` 这层、把 `####` 分类提一级。
+- 渲染时去掉策展开头的 `**SuperQQ x.y.z**`（和 Release 标题重复），并去掉 `### 更新内容` 这层、把 `####` 分类提一级。
 - 分类标题自动补 emoji（✨ 新增 / 🐛 修复 / ⚡ 改进 / 🔒 安全 / 📌 说明），`#123` 转成 issue 链接。条目建议用 `**领域** — 描述` 开头（如 `**AstrBot**`、`**NapCat**`、`**应用端**`）。
 - 下载块夹在 `<!-- ncd-release-notes: download -->` 和 `/download` 之间，页脚前有 `<!-- ncd-release-notes: footer -->`；应用内「更新日志」跳过这两部分。
 - 手动 `workflow_dispatch` 默认仍可出 draft release，便于在 GitHub 上再改一版。

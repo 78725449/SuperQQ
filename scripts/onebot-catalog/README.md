@@ -14,7 +14,7 @@ node scripts/onebot-catalog/build-snapshots.mjs --napcat <openapi.json> --snowlu
 | 参数 | 缺省 |
 | --- | --- |
 | `--napcat` | `D:/NapCat-Project/NapCatDocs/src/api/<最高版本>/openapi.json`（目录里按 semver 挑最高的，忽略 `index.md` 等非版本条目） |
-| `--snowluma` | `.references/SnowLuma/packages/mcp/src/generated/catalog.json`，先找本仓库，再找主 checkout `D:/NapCat-Project/NapCatQQ-Desktop-V1` |
+| `--snowluma` | `.references/SnowLuma/packages/mcp/src/generated/catalog.json`，先找本仓库，再找主 checkout `D:/NapCat-Project/SuperQQ-V1` |
 
 只依赖 Node 内置模块（Node >= 18）。
 

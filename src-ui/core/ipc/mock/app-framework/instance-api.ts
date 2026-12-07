@@ -26,7 +26,7 @@ export const instanceApi = {
         withMockDelay([
             {
                 name: 'onebot11_10001.json',
-                path: 'C:/ProgramData/NapCatQQ Desktop/components/NapCatQQ/config/onebot11_10001.json',
+                path: 'C:/ProgramData/SuperQQ/components/NapCatQQ/config/onebot11_10001.json',
                 text: JSON.stringify(
                     {
                         network: {

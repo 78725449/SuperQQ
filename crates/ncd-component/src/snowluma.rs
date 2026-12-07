@@ -51,7 +51,7 @@ pub struct SnowLumaComponent {
     /// framework 解压根(默认 <workspace>/snowluma)
     pub snowluma_dir: HostPath,
     /// GitHub release URL(直连形式),如
-    /// https://github.com/TomyJan/SnowLuma/releases/download/v1.14.13/SnowLuma-v1.14.13-linux-x64.tar.gz
+    /// https://github.com/78725449/SnowLuma/releases/download/v1.14.13/SnowLuma-v1.14.13-linux-x64.tar.gz
     pub framework_url: String,
     /// 为空时使用 Desktop 的下载线路设置。
     pub mirror_prefixes: Vec<String>,
@@ -113,7 +113,7 @@ impl SnowLumaComponent {
             SnowLumaLinuxPackage::Lite => "-win-x64-lite.zip",
         };
         let url = format!(
-            "https://github.com/TomyJan/SnowLuma/releases/download/{tag}/SnowLuma-{tag}{suffix}",
+            "https://github.com/78725449/SnowLuma/releases/download/{tag}/SnowLuma-{tag}{suffix}",
             tag = tag_str,
             suffix = asset_suffix
         );
@@ -207,7 +207,7 @@ impl SnowLumaComponent {
             id: ComponentId::SnowLuma,
             display_name: "SnowLuma".to_string(),
             description: "带 QQ 窗口的协议端".to_string(),
-            repo_url: Some("https://github.com/TomyJan/SnowLuma".to_string()),
+            repo_url: Some("https://github.com/78725449/SnowLuma".to_string()),
             supported_targets: vec![
                 crate::types::SupportedTarget::new(Os::Windows, Locality::Local),
                 crate::types::SupportedTarget::new(Os::Windows, Locality::Remote),
@@ -1068,7 +1068,7 @@ mod tests {
     fn comp() -> SnowLumaComponent {
         SnowLumaComponent::new(
             HostPath::from_posix("/home/test/Napcat/snowluma-workspace"),
-            "https://github.com/TomyJan/SnowLuma/releases/download/v1.2.3/SnowLuma-v1.2.3-linux-x64-lite.tar.gz",
+            "https://github.com/78725449/SnowLuma/releases/download/v1.2.3/SnowLuma-v1.2.3-linux-x64-lite.tar.gz",
         )
     }
 
@@ -1496,7 +1496,7 @@ mod tests {
     #[test]
     fn windows_constructor_uses_flat_install_dir() {
         let c = SnowLumaComponent::for_windows(
-            HostPath::from_windows(r"C:\ProgramData\NapCatQQ Desktop\runtime\SnowLuma"),
+            HostPath::from_windows(r"C:\ProgramData\SuperQQ\runtime\SnowLuma"),
             "v1.7.5",
         );
         assert!(matches!(c.mode, PlatformMode::Windows));
@@ -1504,15 +1504,15 @@ mod tests {
         let win = ncd_host::PathStyle::Windows;
         assert_eq!(
             c.entry_path().render(win),
-            r"C:\ProgramData\NapCatQQ Desktop\runtime\SnowLuma\index.mjs"
+            r"C:\ProgramData\SuperQQ\runtime\SnowLuma\index.mjs"
         );
         assert_eq!(
             c.node_exe_path().render(win),
-            r"C:\ProgramData\NapCatQQ Desktop\runtime\SnowLuma\node.exe"
+            r"C:\ProgramData\SuperQQ\runtime\SnowLuma\node.exe"
         );
         assert_eq!(
             c.package_json_path().render(win),
-            r"C:\ProgramData\NapCatQQ Desktop\runtime\SnowLuma\package.json"
+            r"C:\ProgramData\SuperQQ\runtime\SnowLuma\package.json"
         );
         assert_eq!(c.windows_tag.as_deref(), Some("v1.7.5"));
     }
@@ -1522,7 +1522,7 @@ mod tests {
         let c = SnowLumaComponent::for_windows(HostPath::from_posix("/x"), "v1.7.5");
         assert_eq!(
             c.framework_url,
-            "https://github.com/TomyJan/SnowLuma/releases/download/v1.7.5/SnowLuma-v1.7.5-win-x64.zip"
+            "https://github.com/78725449/SnowLuma/releases/download/v1.7.5/SnowLuma-v1.7.5-win-x64.zip"
         );
     }
 

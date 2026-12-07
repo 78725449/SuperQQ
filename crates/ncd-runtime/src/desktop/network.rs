@@ -13,7 +13,7 @@ pub const PROXY_PASSWORD_SECRET_KEY: &str = "app:proxy_password";
 const PROBE_TIMEOUT: Duration = Duration::from_secs(12);
 const GITHUB_API_PROBE: &str = "https://api.github.com/rate_limit";
 const GITHUB_DOWNLOAD_PROBE: &str =
-    "https://raw.githubusercontent.com/NapNeko/NapCatQQ/main/README.md";
+    "https://raw.githubusercontent.com/78725449/NapCatQQ/main/README.md";
 const NODE_DOWNLOAD_PROBE: &str = "https://nodejs.org/dist/index.json";
 
 pub struct NetworkManager {

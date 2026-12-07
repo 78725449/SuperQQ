@@ -1,4 +1,4 @@
-//! ncd-host:NapCatQQ-Desktop 的"主机"抽象层
+//! ncd-host:SuperQQ 的"主机"抽象层
 //!
 //! Host trait 把"一台机器"(本地 Windows、Linux / 远端 Linux、Windows /
 //! 未来的 macOS / Docker / Agent)抽成统一接口,所有"装组件 / 跑命令 / 传文件 /

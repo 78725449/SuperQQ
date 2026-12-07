@@ -904,8 +904,8 @@ mod tests {
             HostShell,
         };
 
-        const MANAGED_DIR: &str = "/c/ProgramData/NapCatQQ Desktop/components/NodeJs";
-        const MANAGED_BIN: &str = "/c/ProgramData/NapCatQQ Desktop/components/NodeJs/node.exe";
+        const MANAGED_DIR: &str = "/c/ProgramData/SuperQQ/components/NodeJs";
+        const MANAGED_BIN: &str = "/c/ProgramData/SuperQQ/components/NodeJs/node.exe";
 
         enum Scripted {
             Output(i32, &'static str, &'static str),

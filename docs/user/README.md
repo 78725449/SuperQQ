@@ -1,14 +1,14 @@
-# NapCatQQ Desktop 用户文档
+# SuperQQ 用户文档
 
-[项目首页](../../README.md) · [下载 Desktop](https://github.com/NapNeko/NapCatQQ-Desktop/releases/latest) · [全部文档](../README.md)
+[项目首页](../../README.md) · [下载 Desktop](https://github.com/78725449/SuperQQ/releases/latest) · [全部文档](../README.md)
 
-NapCatQQ Desktop 是 NapCat / SnowLuma 的 Windows 桌面控制台。可以管理本机与远端 Bot、安装应用端、聊天和截图，也提供日志、监控、OneBot 调试台与终端。
+SuperQQ 是 NapCat / SnowLuma 的 Windows 桌面控制台。可以管理本机与远端 Bot、安装应用端、聊天和截图，也提供日志、监控、OneBot 调试台与终端。
 
 ## 快速开始
 
 ### 安装 Desktop
 
-从 [最新发布页](https://github.com/NapNeko/NapCatQQ-Desktop/releases/latest) 下载 `NapCatQQ-Desktop-<版本>-x64.msi`，双击安装。`NapCatQQ-Desktop-x64.msi` 是同内容别名；带 `watch-v` 的发布是远端组件。
+从 [最新发布页](https://github.com/78725449/SuperQQ/releases/latest) 下载 `SuperQQ-<版本>-x64.msi`，双击安装。`SuperQQ-x64.msi` 是同内容别名；带 `watch-v` 的发布是远端组件。
 
 | 环境       | 要求                                                           |
 | :--------- | :------------------------------------------------------------- |
@@ -55,7 +55,7 @@ NapCatQQ Desktop 是 NapCat / SnowLuma 的 Windows 桌面控制台。可以管�
 
 ## 数据与升级
 
-默认数据根为 `%ProgramData%\NapCatQQ Desktop`，可在「设置 → 数据」查看。需要换盘时使用「数据根目录」旁的「迁移」。直接安装新版 MSI 可以覆盖升级，也可从应用内检查更新。
+默认数据根为 `%ProgramData%\SuperQQ`，可在「设置 → 数据」查看。需要换盘时使用「数据根目录」旁的「迁移」。直接安装新版 MSI 可以覆盖升级，也可从应用内检查更新。
 
 在「设置 → 网络」配置系统或手动代理、GitHub API 与 Token，以及 GitHub / Node.js 下载线路。代理密码和 Token 使用系统密钥库或本机加密存储；保存后新请求即时生效。操作和适用范围见 [网络代理与下载线路](network.md)。
 
@@ -118,6 +118,6 @@ Desktop 每次启动远端 Bot 都会按自己保存的配置重写远端的 one
 
 ## 更多帮助
 
-- [GitHub Issues](https://github.com/NapNeko/NapCatQQ-Desktop/issues)：附 Desktop / 协议端版本、运行方式、复现步骤与日志，隐藏 token、密码和密钥。
+- [GitHub Issues](https://github.com/78725449/SuperQQ/issues)：附 Desktop / 协议端版本、运行方式、复现步骤与日志，隐藏 token、密码和密钥。
 - [QQ 群](https://qm.qq.com/q/8UK5ecfDyw)：使用交流。
 - 文档问题也可以提交 Issue 或 PR。

@@ -943,7 +943,7 @@ mod tests {
             display_name: "Karin 主实例".into(),
             placement: AppPlacement::LocalNative,
             host_id: "local".into(),
-            install_dir: "/c/ProgramData/NapCatQQ Desktop/apps/karin/k1".into(),
+            install_dir: "/c/ProgramData/SuperQQ/apps/karin/k1".into(),
             port: 7777,
             state: AppInstanceState::Installed,
             link: None,

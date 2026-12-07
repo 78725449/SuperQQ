@@ -15,29 +15,29 @@ export const mockBootstrap: BootstrapSnapshot = {
             detected_version: 'v2.1.0',
         },
         backup: {
-            backup_dir: 'C:\\Users\\QIAO\\AppData\\Roaming\\NapCatQQ-Desktop\\backup_v2_v3',
+            backup_dir: 'C:\\Users\\QIAO\\AppData\\Roaming\\SuperQQ\\backup_v2_v3',
             timestamp: Date.now() - 3600000,
         },
         rules_applied: ['MigrateLocalAccounts', 'NormalizePortBindings', 'CleanLegacyTempCache'],
         repair_actions: ['open_data_dir', 'export_migration_report'],
     },
-    data_root: 'C:\\ProgramData\\NapCatQQ Desktop',
+    data_root: 'C:\\ProgramData\\SuperQQ',
     local_versions: {
         napcat: '4.18.1',
         snowluma: null,
     },
     layout_consolidate: {
         performed: true,
-        backup_path: 'C:\\Users\\QIAO\\Desktop\\NapCatQQ-Desktop-backup-2x-20260710-120000.zip',
+        backup_path: 'C:\\Users\\QIAO\\Desktop\\SuperQQ-backup-2x-20260710-120000.zip',
         moved_count: 4,
         warnings: [],
         error: null,
     },
 };
 
-export const mockDataDir = 'C:\\Users\\QIAO\\AppData\\Roaming\\NapCatQQ-Desktop\\data';
+export const mockDataDir = 'C:\\Users\\QIAO\\AppData\\Roaming\\SuperQQ\\data';
 export const mockMigrationReportExport =
-    'C:\\Users\\QIAO\\AppData\\Roaming\\NapCatQQ-Desktop\\exports\\migration-report-1234567.json';
+    'C:\\Users\\QIAO\\AppData\\Roaming\\SuperQQ\\exports\\migration-report-1234567.json';
 
 /// 模拟 IPC 延迟。
 export function withMockDelay<T>(value: T, ms = 250): Promise<T> {

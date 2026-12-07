@@ -352,7 +352,7 @@ impl NativePanel {
         if let Some(display) = tray_display() {
             window.set_screen(&display.default_screen());
         }
-        window.set_title("NapCatQQ Desktop · 托盘面板");
+        window.set_title("SuperQQ · 托盘面板");
         window.set_decorated(false);
         window.set_resizable(false);
         window.set_skip_taskbar_hint(true);

@@ -48,7 +48,7 @@ fn run() -> Result<(), String> {
                 std::path::PathBuf::from(
                     std::env::var_os("ProgramData").unwrap_or_else(|| "C:\\ProgramData".into()),
                 )
-                .join("NapCatQQ Desktop")
+                .join("SuperQQ")
                 .join("remote")
             });
         match mode {

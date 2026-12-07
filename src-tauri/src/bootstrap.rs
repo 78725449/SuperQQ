@@ -5,15 +5,15 @@ use ncd_runtime::{LocalConfigStore, LocalPathProbe, MigrationOrchestrator, Secre
 
 use crate::product_registry;
 
-const APP_DATA_DIR_NAME: &str = "NapCatQQ Desktop";
+const APP_DATA_DIR_NAME: &str = "SuperQQ";
 
 /// 解析权威数据根(单一入口;业务模块禁止再硬编码 ProgramData)。
 ///
 /// 优先级:
 /// 1. 环境变量 `NCD_DATA_ROOT`(开发/排障覆盖)
-/// 2. Windows `HKCU\SOFTWARE\NapCatQQ-Desktop\DataRoot`(用户迁移,无 UAC)
-/// 3. Windows `HKLM\SOFTWARE\NapCatQQ-Desktop\DataRoot`(MSI 默认 / 启动补写)
-/// 4. `%ProgramData%\NapCatQQ Desktop`(生产默认)
+/// 2. Windows `HKCU\SOFTWARE\SuperQQ\DataRoot`(用户迁移,无 UAC)
+/// 3. Windows `HKLM\SOFTWARE\SuperQQ\DataRoot`(MSI 默认 / 启动补写)
+/// 4. `%ProgramData%\SuperQQ`(生产默认)
 /// Linux: `NCD_DATA_ROOT` → XDG 配置目录中的迁移指针 → XDG 数据目录。
 /// 无系统数据目录时使用当前目录。
 ///
@@ -177,7 +177,7 @@ mod tests {
         let local_data = temp.path().join("LocalData");
         touch(
             &local_data
-                .join("NapCatQQ-Desktop")
+                .join("SuperQQ")
                 .join("runtime")
                 .join("config")
                 .join("bot.json"),
@@ -193,7 +193,7 @@ mod tests {
     fn data_root_uses_primary_programdata_when_legacy_exists() {
         let temp = ncd_test_support::TempWorkspace::new().unwrap();
         let program_data = temp.path().join("ProgramData");
-        let legacy = program_data.join("NapCatQQ-Desktop");
+        let legacy = program_data.join("SuperQQ");
         std::fs::create_dir_all(&legacy).unwrap();
 
         let resolved = resolve_data_root_from_candidates(
@@ -209,7 +209,7 @@ mod tests {
         let temp = ncd_test_support::TempWorkspace::new().unwrap();
         let program_data = temp.path().join("ProgramData");
         let primary = program_data.join(APP_DATA_DIR_NAME);
-        let legacy = program_data.join("NapCatQQ-Desktop");
+        let legacy = program_data.join("SuperQQ");
         touch(
             &primary
                 .join("runtime")
@@ -231,7 +231,7 @@ mod tests {
         let temp = ncd_test_support::TempWorkspace::new().unwrap();
         let program_data = temp.path().join("ProgramData");
         let primary = program_data.join(APP_DATA_DIR_NAME);
-        let legacy = program_data.join("NapCatQQ-Desktop");
+        let legacy = program_data.join("SuperQQ");
         std::fs::create_dir_all(&primary).unwrap();
         touch(
             &legacy
@@ -253,7 +253,7 @@ mod tests {
         let temp = ncd_test_support::TempWorkspace::new().unwrap();
         let program_data = temp.path().join("ProgramData");
         let primary = program_data.join(APP_DATA_DIR_NAME);
-        let legacy = program_data.join("NapCatQQ-Desktop");
+        let legacy = program_data.join("SuperQQ");
         std::fs::create_dir_all(&primary).unwrap();
         touch(&legacy.join("runtime").join("config").join("bot.json"));
 
@@ -301,7 +301,7 @@ mod tests {
     fn data_root_falls_back_without_programdata() {
         let temp = ncd_test_support::TempWorkspace::new().unwrap();
         let local_data = temp.path().join("LocalData");
-        let legacy = local_data.join("NapCatQQ-Desktop");
+        let legacy = local_data.join("SuperQQ");
         std::fs::create_dir_all(&legacy).unwrap();
 
         let resolved = resolve_data_root_from_candidates(None, Some(local_data.clone()));
@@ -397,10 +397,10 @@ mod tests {
         )));
         #[cfg(windows)]
         {
-            let abs = PathBuf::from(r"C:\Custom\NapCatQQ Desktop");
+            let abs = PathBuf::from(r"C:\Custom\SuperQQ");
             assert!(product_registry::is_usable_absolute_path(&abs));
             let norm = product_registry::normalize_registered_path(PathBuf::from(
-                r"C:\Custom\NapCatQQ Desktop\",
+                r"C:\Custom\SuperQQ\",
             ));
             assert_eq!(norm, abs);
         }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local webhook sink for NapCatQQ Desktop offline-notify verification.
+"""Local webhook sink for SuperQQ offline-notify verification.
 
 Usage:
   uv run scripts/webhook_test_server.py

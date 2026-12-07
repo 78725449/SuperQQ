@@ -20,8 +20,8 @@ function host(): RemoteWindowsInfo {
         homeDir: 'D:\\Users\\远端',
         programData: 'D:\\ProgramData',
         tempDir: 'D:\\Temp',
-        managedRoot: 'D:\\ProgramData\\NapCatQQ Desktop\\remote',
-        userRoot: 'D:\\ProgramData\\NapCatQQ Desktop\\remote\\users\\abc',
+        managedRoot: 'D:\\ProgramData\\SuperQQ\\remote',
+        userRoot: 'D:\\ProgramData\\SuperQQ\\remote\\users\\abc',
         agent: {
             v: 1,
             version: '0.1.0',

@@ -52,8 +52,11 @@ describe('toWslPath', () => {
 describe('quotePath', () => {
     it('安全字符直通，空格 / 引号才加壳', () => {
         expect(quotePath('/opt/napcat/config', 'posix')).toBe('/opt/napcat/config');
-        expect(quotePath('C:\\ProgramData\\NapCatQQ Desktop', 'powershell')).toBe(
-            `'C:\\ProgramData\\NapCatQQ Desktop'`,
+        expect(quotePath('C:\\ProgramData\\SuperQQ', 'powershell')).toBe(
+            'C:\\ProgramData\\SuperQQ',
+        );
+        expect(quotePath('C:\\Program Files\\SuperQQ', 'powershell')).toBe(
+            `'C:\\Program Files\\SuperQQ'`,
         );
     });
 

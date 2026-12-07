@@ -82,7 +82,7 @@ PR #152 审查后的修复：移除依赖外部隔离配置的产品入口；显
 
 | 原始验收产物 | SHA-256 |
 | --- | --- |
-| `target/release/NapCatQQ-Desktop.exe` | `C6D36F8FD904A0EFB0BB34D2B9ABF06532B4B2F1358848DBD5230AFE392A0F6E` |
+| `target/release/SuperQQ.exe` | `C6D36F8FD904A0EFB0BB34D2B9ABF06532B4B2F1358848DBD5230AFE392A0F6E` |
 | `dist/chat.html` | `932A31A981036276FB7699C56246593E9E2DE67EC0DAF8F0B6CCE1FE48E8BA64` |
 
 下一轮应针对真实主窗与 Chat 的同配置前后曲线、主窗重建 GPU 峰值和图片密集会话做测量。本轮结果证明固定增量可以降低，不证明长时增长已经消除。

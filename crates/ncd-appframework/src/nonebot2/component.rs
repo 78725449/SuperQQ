@@ -296,7 +296,7 @@ impl NoneBot2Component {
             r#"[project]
 name = "{project_name}"
 version = "0.1.0"
-description = "NoneBot2 instance managed by NapCatQQ Desktop"
+description = "NoneBot2 instance managed by SuperQQ"
 requires-python = "{NONEBOT2_PYTHON_REQUIRES}"
 dependencies = [
     "{PYPI_NONEBOT2}",

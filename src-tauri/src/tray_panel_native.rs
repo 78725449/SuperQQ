@@ -241,7 +241,7 @@ impl TrayView {
         rows.push(Row {
             rect: Rect::new(0.0, 0.0, width, HEADER_H),
             kind: RowKind::Header {
-                header: Header::new(width, "NapCatQQ-Desktop", &self.status_text()),
+                header: Header::new(width, "SuperQQ", &self.status_text()),
                 running: self.snapshot.running_count() > 0,
             },
         });

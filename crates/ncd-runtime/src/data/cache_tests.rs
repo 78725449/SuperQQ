@@ -32,7 +32,7 @@ async fn cleaning_is_opt_in_and_preserves_backups_logs_and_unknown_files() {
     let update = service
         .paths
         .root()
-        .join("runtime/tmp/NapCatQQ-Desktop-x64.msi");
+        .join("runtime/tmp/SuperQQ-x64.msi");
     let protected = [
         service
             .paths
@@ -66,11 +66,11 @@ async fn update_packages_have_a_grace_period_and_logs_are_preserved() {
     let old = service
         .paths
         .root()
-        .join("runtime/tmp/NapCatQQ-Desktop-x64.msi.part");
+        .join("runtime/tmp/SuperQQ-x64.msi.part");
     let recent = service
         .paths
         .update_cache_dir()
-        .join("NapCatQQ-Desktop-x64.msi");
+        .join("SuperQQ-x64.msi");
     let log = service
         .paths
         .update_cache_dir()

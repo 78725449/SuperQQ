@@ -8,7 +8,7 @@ use crate::server::ServerCtx;
 use crate::tools::{self, ToolError};
 
 pub(crate) const PROTOCOL_VERSION: &str = "2025-11-25";
-pub(crate) const SERVER_NAME: &str = "napcatqq-desktop-onebot-debug";
+pub(crate) const SERVER_NAME: &str = "superqq-onebot-debug";
 
 pub(crate) fn protocol_version_supported(version: &str) -> bool {
     matches!(version, "2025-06-18" | "2025-11-25")
