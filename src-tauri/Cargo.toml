@@ -96,6 +96,13 @@ ncd-test-support = { path = "../crates/ncd-test-support" }
 [lib]
 path = "src/lib.rs"
 
+# 发布构建必须开启 custom-protocol：内嵌 ../dist 静态资源。
+# 裸 `cargo build --release` 不会自动带上它（只有 `tauri build` 会），
+# 缺了它产物会走 devUrl 去连 localhost:1420，窗口显示 WebView2 拒绝连接。
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
 [[bin]]
 name = "SuperQQ"
 path = "src/main.rs"
