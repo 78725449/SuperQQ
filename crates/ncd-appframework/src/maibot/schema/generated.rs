@@ -2440,7 +2440,7 @@ impl Default for MaiBotDebugConfig {
     fn default() -> Self {
         Self {
             replyer_retro_prompt: false,
-            enable_console_input: true,
+            enable_console_input: false,
             show_maisaka_thinking: false,
             save_maisaka_reasoning: true,
             keep_prompt_preview_json_base64: false,
@@ -3122,7 +3122,7 @@ impl Default for MaiBotBotConfigFile {
             response_splitter: MaiBotResponseSplitterConfig { mode: String::from("rule"), enable: true, max_length: 512, max_sentence_num: 8, max_split_num: 3, enable_kaomoji_protection: false, enable_overflow_return_all: false },
             telemetry: MaiBotTelemetryConfig { enable: true },
             log: MaiBotLogConfig { date_style: String::from("m-d H:i:s"), log_level_style: String::from("lite"), color_text: String::from("full"), log_level: String::from("INFO"), console_log_level: String::from("INFO"), file_log_level: String::from("DEBUG"), log_file_max_bytes: 5242880, max_log_files: 30, log_cleanup_days: 30, llm_request_snapshot_limit: 128, maisaka_prompt_preview_limit: 256, memory_diagnostics_enabled: true, memory_diagnostics_deep_enabled: false, memory_diagnostics_interval_seconds: 60.0, event_loop_watchdog_enabled: false, event_loop_watchdog_warn_seconds: 0.5, suppress_libraries: vec![String::from("faiss"), String::from("httpx"), String::from("urllib3"), String::from("asyncio"), String::from("websockets"), String::from("httpcore"), String::from("requests"), String::from("sqlalchemy"), String::from("openai"), String::from("uvicorn"), String::from("jieba")], library_log_levels: std::collections::BTreeMap::from([(String::from("aiohttp"), String::from("WARNING")), (String::from("PIL"), String::from("WARNING"))]) },
-            debug: MaiBotDebugConfig { replyer_retro_prompt: false, enable_console_input: true, show_maisaka_thinking: false, save_maisaka_reasoning: true, keep_prompt_preview_json_base64: false, record_tool_structured_content: false, enable_llm_cache_stats: false, force_plugin_compatibility: false },
+            debug: MaiBotDebugConfig { replyer_retro_prompt: false, enable_console_input: false, show_maisaka_thinking: false, save_maisaka_reasoning: true, keep_prompt_preview_json_base64: false, record_tool_structured_content: false, enable_llm_cache_stats: false, force_plugin_compatibility: false },
             maim_message: MaiBotMaimMessageConfig { enabled: true, ws_server_host: String::from("127.0.0.1"), ws_server_port: 8000, auth_token: vec![], enable_api_server: false, api_server_host: String::from("0.0.0.0"), api_server_port: 8090, api_server_use_wss: false, api_server_cert_file: String::from(""), api_server_key_file: String::from(""), api_server_allowed_api_keys: vec![] },
             webui: MaiBotWebUIConfig { enabled: true, host: vec![String::from("127.0.0.1"), String::from("::1")], port: 8001, mode: String::from("production"), webui_style: 2, anti_crawler_mode: String::from("basic"), allowed_ips: String::from("127.0.0.1"), trusted_proxies: String::from(""), trust_xff: false, secure_cookie: false, enforce_public_outbound_url: true, enable_paragraph_content: false },
             database: MaiBotDatabaseConfig { save_binary_data: false },

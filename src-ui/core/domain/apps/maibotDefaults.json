@@ -336,7 +336,7 @@
       "save_binary_data": false
     },
     "debug": {
-      "enable_console_input": true,
+      "enable_console_input": false,
       "enable_llm_cache_stats": false,
       "force_plugin_compatibility": false,
       "keep_prompt_preview_json_base64": false,

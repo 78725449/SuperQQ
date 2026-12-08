@@ -441,7 +441,7 @@ library_log_levels = {aiohttp = "WARNING", PIL = "WARNING"} # 单独设置某些
 
 [debug]
 replyer_retro_prompt = false # 按旧版（0.12.x）的方式组织 replyer 提示词：全部回复指令集中在一份完整模板里，用块占位符填充，群聊/私聊/简短回复各用一套模板，并整段作为一条 user 消息发送。模型名称或标识包含 mai_replier（兼容 mai-replier），或为 v2p1-contract、v2p1-raw 时自动开启且不可关闭，全部移走后自动关闭；其他模型可手动开启。
-enable_console_input = true # 在交互式终端中启用本地消息和指令输入。
+enable_console_input = false # 桌面端以无控制台方式拉起麦麦，开启会因找不到 Windows 控制台而退出；仅手动在终端里跑时才需要打开。
 show_maisaka_thinking = false # 在终端显示思考过程大框，不影响推理记录保存和 WebUI 查看。
 save_maisaka_reasoning = true # 保存 Planner、工具调用及聊天回想的完整推理记录，供 WebUI 查看，与终端显示独立。
 keep_prompt_preview_json_base64 = false # Prompt 预览里保留图片 base64，便于复现但会占空间。

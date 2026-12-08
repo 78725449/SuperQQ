@@ -3764,7 +3764,7 @@
      "type": "boolean",
      "label": "启用终端输入",
      "description": "在交互式终端中启用本地消息和指令输入。",
-     "default": true,
+     "default": false,
      "x-widget": "switch"
     },
     {
